@@ -1,0 +1,9 @@
+* text=auto
+*.sh text eol=lf
+*.py text eol=lf
+*.ttf binary
+*.mp4 binary
+*.wav binary
+*.jpg binary
+*.png binary
+*.webp binary
