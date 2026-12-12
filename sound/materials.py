@@ -98,7 +98,7 @@ def blades():
         vel=.65+.31*cos(i*TAU/7)
         freq=[78,80,85,87,92,90,85,78][i%8]
         tick(at,.105*vel,pan,rng.uniform(.018,.074),rng.uniform(3761,7363))
-        crystal(at+.0015,freq,.046*vel,.164+i*.002,pan,.02,.48,.38)
+        crystal(at+.0015,freq,.031*vel,.131+i*.002,pan,.02,.48,.38)
         if i in (0,4,7,13,19,24):mechanism(at,.071,pan,1+i*.025,.94,False)
     striate(13.524,1.214,66,.058,.79,-1.44)
     striate(14.013,2.417,54,.087,-.778,1.461)
@@ -167,5 +167,5 @@ def photoscore():
             field=np.interp(t+start,index,np.minimum(light/lim,1.81))
             p=TAU*t*f+.171*sin(TAU*t*.619+i)
             x=sin(p+.35*field*sin(3*p))+.26*sin(p*2.006)
-            add(start,x*env*field,amp,(i-5.5)/6.31,"glass",.052,.302)
+            add(start,x*env*field,amp*.696,(i-5.5)/6.31,"glass",.052,.302)
 

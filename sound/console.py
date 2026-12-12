@@ -100,10 +100,25 @@ def save(name,x):
     path=Path("build")/(name+".wav")
     write(path,SR,x.astype("f"))
 
+def ride(values):
+    """Cosine fader automation, evaluated once per sample."""
+    previous=0
+    value=values[0][1]
+    out=np.empty(SIZE)
+    for at,target in values:
+        pos=round(at*SR)
+        if pos>previous:
+            w=.5-.5*cos(pi*np.arange(pos-previous)/(pos-previous))
+            out[previous:pos]=value+(target-value)*w
+        previous=pos
+        value=target
+    out[previous:]=value
+    return out
+
 def bus_master(stems=False):
     """A light touch on the mix bus. Keep stereo action off the sub channel."""
     mix=np.zeros((SIZE,2))
-    levels=dict(root=1.,harmony=1.,voice=1.,glass=1.,body=1.,detail=1.,air=1.)
+    levels=dict(root=.881,harmony=.938,voice=.789,glass=.716,body=1.08,detail=1.431,air=1.212)
     levels.update({k:float(os.environ.get("MIX_"+k.upper(),v)) for k,v in levels.items()})
     for key,gain in levels.items():
         x=BUS[key]*gain
@@ -117,24 +132,45 @@ def bus_master(stems=False):
     mix=filt(mix,24,"high",3)
     mid=(mix[:,0]+mix[:,1])*.5
     side=filt((mix[:,0]-mix[:,1])*.5,115,"high")
+    width=ride([(0,.76),(3.44,1.24),(5.63,.776),(5.834,1.54),(8.81,1.27),(10.51,1.13),
+                (13.54,.87),(14.82,1.51),(17.89,1.143),(21.43,1.04),(22.21,1.274),(24.483,.94),
+                (27.64,1.23),(30.11,1.34),(31.694,1.02),(33.421,1.47),(34.743,1.19),(36.34,1.13),
+                (39.243,1.333),(40.428,1.46),(42.361,.811),(43.57,1.33),(46.08,1.29),(47.724,.982),
+                (49.769,1.217),(51.632,1.39),(52.417,1.48),(52.945,.08)])
+    side*=width
     mix=np.column_stack((mid+side,mid-side))
     # Gentle tilt and ultrasonic rolloff.
     mix=filt(mix,19800,"low",3)
-    mix-=filt(mix,[236,414],"band",2)*.062
+    mix-=filt(mix,[236,414],"band",2)*.087
+    mix+=.497*filt(mix,2914,"high",1)+.213*filt(mix,8930,"high",1)
+    # Local space is carved around physical events rather than forcing
+    # every section to a common loudness.
+    automation=ride([(0,-4.6),(1.6,-2.72),(2.8,-1.91),(4.547,-3.7),(5.19,-.14),
+       (5.679,-6.09),(5.734,.83),(6.33,.31),(7.46,-1.9),(8.73,-2.8),(9.7,-1.14),
+       (10.492,-.08),(11.821,-1.95),(13.238,-2.4),(13.584,.41),(14.17,.13),(15.13,-2.6),
+       (15.879,-1.28),(16.949,-3.4),(17.79,-3.73),(18.77,-1.1),(19.57,-1.71),(21.14,-2.11),
+       (21.68,.74),(22.98,1.02),(23.26,-.3),(23.73,-4.21),(24.202,-1.63),(25.438,.54),
+       (25.928,-1.46),(27.685,.442),(28.63,.51),(29.481,-1.3),(30.198,.61),(31.569,.882),
+       (32.56,-2.56),(33.518,-3.24),(34.098,-.42),(34.452,.259),(35.226,-1.087),
+       (36.326,1.039),(36.982,-.629),(37.661,-.148),(38.33,.521),(39.319,-.723),(40.451,.951),
+       (41.394,.35),(42.212,-1.4),(42.443,-6.21),(42.532,.451),(43.378,.82),(45.668,.19),
+       (46.61,.688),(47.716,-2.17),(48.189,-1.26),(49.077,.616),(49.941,-.042),(50.511,.312),
+       (51.483,.19),(52.343,.949),(52.80,.531),(53,-.08)])
+    mix*=(10.**(automation/20))[:,None]
     # Slow shared gain riding, no independent L/R dynamics.
     scalar=np.sqrt(np.maximum(1e-16,ndimage.uniform_filter1d(np.mean(mix**2,axis=1),int(.14*SR))))
-    curve_gain=1/np.sqrt(1+.606*(scalar/.237)**1.67)
+    curve_gain=1/np.sqrt(1+.51*(scalar/.237)**1.67)
     mix*=curve_gain[:,None]
     # Catch only transient peaks here. The delivery stage sets loudness
     # in a separate pass after listening and checking intersample peaks.
-    gain=float(os.environ.get("MIX_TRIM","1.42"))
+    gain=float(os.environ.get("MIX_TRIM","1.773"))
     mix*=gain
     peaks=np.max(np.abs(mix),axis=1)
     env=ndimage.maximum_filter1d(peaks,int(.043*SR),origin=-int(.009*SR))
     reduction=np.maximum(1,env/.80)
     reduction=ndimage.uniform_filter1d(reduction,int(.017*SR))
     result=mix/reduction[:,None]
-    result=np.tanh(result*.98)/.98
+    result=np.tanh(result*.493)/.493
     # The last sounding frame is 1589. No ambience survives the cut.
     result[END-960:END]*=smooth(0,1,np.arange(960)[::-1]/959)[:,None]
     result[END:]=0

@@ -2,6 +2,7 @@
 """Cut / Carrier. A 120 BPM, 48 kHz original score in 1,600-sample frames."""
 import sys
 from materials import *
+from resonance import *
 
 # The five-note cell F# C# G# A C# moves through quartz, the wire
 # instrument, an interlocking pair of sequencers and finally the iris.
@@ -15,7 +16,7 @@ def opening():
     crystal(1.91,61,.074,2.92,.188,.54,0,.51)
     crystal(2.347,68,.046,3.046,.56,.48,0,.713)
     crystal(3.426,69,.064,2.937,-.39,.54,0,.52)
-    crystal(4.034,73,.038,1.323,.32,.49,0,.68)
+    crystal(4.034,73,.053,1.323,.32,.49,0,.68)
     friction(.599,1.856,57,.053,-.26,1.57,1.213)
     friction(1.138,2.411,59,.037,.27,1.14,1.75)
     spray(.471,4.19,143,.012,0)
@@ -27,7 +28,7 @@ def opening():
     for f,a,pos in [(144,.049,-.42),(149,.106,-.22),(151,.095,-.17),(154,.119,0),
                     (157,.074,.134),(161,.112,.25),(166,.15,.09),(169,.088,.21)]:
         crack(f/30,a,pos)
-    root(4.913,42,.764,.136,.51,.093,.94,30)
+    root(4.913,30,.736,.089,.44,.12,.43)
     impact_cloud()
     # Shattering reveals the first wide harmony.
     veil(5.746,4.314,[38,45,54,57,61,64,68],.126,.428,1.54,.697)
@@ -44,7 +45,7 @@ def opening():
         crystal(at,n,.076-.0053*i,1.721,.519*cos(i*2.37),.221,.417,.419)
     pressure(10.499,35,.199,.93,.14)
     # A short suspended breath between the lift and the cuts.
-    friction(11.747,1.602,59,.065,-.22,.39,8.27)
+    friction(11.747,1.602,59,.041,-.22,.39,8.27)
     tick(12.867,.102,.194,.046,4788)
     mechanism(13.267,.074,.064,.673,.71,False)
     blades()
@@ -83,7 +84,7 @@ def engineering():
     spray(21.96,1.57,209,.028,-.66)
     root(21.624,35,1.612,.167,.151,.356,.71,30)
     veil(21.618,2.17,[42,47,54,59],.092,.196,.542,.51)
-    crystal(23.542,85,.088,1.31,.19,.343,.773,.63)
+    crystal(23.542,85,.041,1.31,.19,.343,.773,.63)
     # Motion along a row becomes a metre. Fin, saddle, cap, contact, via.
     for i,(at,pan,rate,level) in enumerate([
          (23.876,-.71,1.741,.091),(24.032,-.392,1.512,.097),(24.252,-.089,1.213,.125),
@@ -119,3 +120,16 @@ def engineering():
     spray(27.631,1.451,171,.023,0,1)
     striate(28.066,2.359,49,.053,.32,-.853)
 
+
+def main():
+    from pulses import acceleration, thought
+    opening()
+    engineering()
+    photoscore()
+    texture()
+    acceleration()
+    thought()
+    bus_master(stems="--stems" in sys.argv)
+
+if __name__=="__main__":
+    main()

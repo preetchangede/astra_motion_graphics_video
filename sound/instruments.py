@@ -12,14 +12,14 @@ def crystal(at,n,amp=.15,decay=1.4,pan=0,soft=.18,order=0,room=.38):
     for i,ratio in enumerate(modes):
         if f*ratio>15900:break
         dur=decay/(1+.237*i)
-        weight=[1,.611,.231,.195,.148,.139,.108,.091,.06][i]
+        weight=[.729,.481,.285,.238,.219,.142,.12,.072,.048][i]
         drift=.013*sin(TAU*t*(2.741+.28*i))+.00084*sin(TAU*t*11)
-        fm=(.057+.082*i)*exp(-t*32)*sin(TAU*f*t*(1.429+i*.041))
+        fm=(.121+.092*i)*exp(-t*32)*sin(TAU*f*t*(1.429+i*.041))
         off=1+rng.uniform(-.00056,.00054)*(1-order*.72)
         phase=TAU*ratio*f*off*t+drift+fm
         raw+=weight*exp(-t*(3.72/dur))*sin(phase)*exp(-i*soft*.37)
     raw*=ads(t,.00064+soft*.024,min(.082,decay*.24))
-    add(at,raw,amp,pan,"glass",.19,room)
+    add(at,raw,amp,pan,"glass",.31,room*1.341)
 
 def reed(at,n,amp=.105,duration=1.,pan=0,tone=.7,echo=.4):
     # Tuned phase modulation. An increasingly soft hammer becomes a
@@ -109,11 +109,11 @@ def mechanism(at,amp=.18,pan=0,pitchscale=1,dry=.34,clamp=True):
     s=t*pitchscale
     noise=band(t,380*pitchscale,6400)
     raw=np.zeros_like(t)
-    for f,w,tau in [(237,.691,.038),(587,.347,.029),(779,.294,.061),(1471,.257,.041),
+    for f,w,tau in [(237,.342,.026),(587,.247,.019),(779,.165,.031),(1471,.257,.041),
                     (2287,.175,.019),(3266,.224,.033),(5260,.128,.014)]:
         ang=TAU*f*s*rng.uniform(.947,1.046)
         raw+=w*sin(ang+.13*noise)*exp(-s/tau*(1+.6*dry))
-    raw+=.85*noise*exp(-s*161)
+    raw+=1.083*noise*exp(-s*137)
     add(at,raw*ads(t,.00047,.014),amp,pan,"body",.188,.104)
     if clamp:
         gap=rng.uniform(.0073,.0191)/pitchscale
