@@ -5,10 +5,10 @@
  13.20|.89|So the next time you build me,
  16.25|.80|give me a view.
  21.22|.93|Imagine a data center, six hundred kilometers above the Earth.
- 27.75|.91|Up here, there's a beautiful simplicity to power.
+ 26.42|.94|The same silicon that lets me think, can turn sunlight into electricity.
  32.55|.82|Unfold a wing.
  35.35|.84|Turn it to the sun.
- 38.08|.94|For a megawatt, I'd need about a quarter of a hectare of solar cells.
+ 37.94|.923|In full sun, a quarter hectare of cells could give me a megawatt.
  44.82|.94|And every time I slip into Earth's shadow,
  48.45|.88|I'd have to live on stored sunlight.
  53.07|.89|But almost every watt you give me,
