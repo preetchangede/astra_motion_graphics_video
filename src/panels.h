@@ -62,6 +62,13 @@ inline void siliconCell(const Stage&s,Mat&m,V p,V uv,V d,V n,V&e,V&N){
         e+=mix(V{1,.288f,.041f},warm,ring)*glow*micro*(.18f+.92f*finger+.957f*contact+.23f*track);
         e+=vanilla*(.035f*gl(dx*.63f)+.79f*gl((dx-.63f)*143)*micro);
     }
+    if(t>100.f){
+        m.albedo*=.63f;
+        e*=.461f;
+        m.rough+=.031f;
+        float gild=gl((scint-.9987f)*442);
+        e+=V{1,.757f,.506f}*(.234f*gild*(.73f+coarse));
+    }
     N=norm(n+V{grain*.011f,grain*.012f,.0005f});
 }
 inline void foilMetal(Mat&m,V p,V uv,V n,V&N) {

@@ -26,7 +26,16 @@ inline void coat(const Stage&s, Mat&m,V p,V uv,V&e,V&N){
     float pipeFlow=.24f+.76f*gl((fract(u*.4f-t*.78f+round(rail)*.093f)-.5f)*5);
     e=V{1,.225f,.037f}*(gate*((iso*(.42f+3.1f*pipeFlow)*traverse)+f*(.11f+.64f*lane)+.267f*sq(b)+b*f*2.14f));
     if(t>89)e=V{1,.41f,.041f}*(.098f*iso*sm(107.41f,110.14f,t));
-    N=norm(N+V{.007f*den,relief*(rail-roundf(rail))*8,.002f});
+    float flatten=0;
+    if(t>100){
+        float dist=(p-s.cam.eye).len();
+        float pitch=dist/(s.h*s.cam.focal);
+        float cosTheta=abs(dot(N,norm(p-s.cam.eye)));
+        flatten=sm(.097f,.462f,pitch/(cosTheta+.026f));
+        m.albedo=mix(m.albedo,V{.309f,.32f,.348f},flatten);
+        e=mix(e,V{.004f,.0016f,.0009f},flatten);
+    }
+    N=norm(N+V{.007f*den,relief*(rail-roundf(rail))*8,.002f}*(1-flatten));
 }
 inline void bank(Stage&s,int detail,float fold=0) {
     float angle=fold*1.453f;
