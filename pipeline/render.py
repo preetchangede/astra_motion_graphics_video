@@ -22,9 +22,21 @@ RECIPE = [
     (915, 1065, 4, 0.40),
     (1065, 1110, 7, 0.50),
     (1110, 1170, 5, 0.40),
-    (1170, 1260, 4, 0.47),
-    (1260, 1475, 4, 0.46),
-    (1475, 1590, 6, 0.46),
+    (1170, 1240, 4, 0.47),
+    # LEDs leaving the racks cover tens of pixels within an exposure.
+    # Raise the temporal resolution before opening the matrix.
+    (1240, 1251, 12, 0.47),
+    (1251, 1260, 18, 0.39),
+    (1260, 1277, 26, 0.28),
+    (1277, 1292, 16, 0.34),
+    (1292, 1345, 12, 0.40),
+    (1345, 1375, 10, 0.425),
+    (1375, 1402, 6, 0.41),
+    (1402, 1438, 12, 0.47),
+    (1438, 1475, 4, 0.46),
+    (1475, 1573, 6, 0.46),
+    (1573, 1589, 24, 0.38),
+    (1589, 1590, 6, 0.46),
     (1590, 1800, 1, 0),
 ]
 
@@ -42,7 +54,10 @@ def main():
     a = p.parse_args()
     assert 0 <= a.first < a.end <= 1800 and a.step > 0
     assert a.width >= 256 and a.width % 16 == 0
-    root = a.dest or Path("build/negative" if a.width == 1920 else f"build/test-{a.width}")
+    if a.samples is not None and not 1 <= a.samples <= 64:
+        p.error("Use between 1 and 64 subframes")
+    preview = a.width != 1920 or a.samples is not None
+    root = a.dest or Path(f"build/test-{a.width}" if preview else "build/negative")
     root.mkdir(parents=True, exist_ok=True)
     size = a.width * (a.width * 9 // 16) * 3
     os.environ.setdefault("OMP_NUM_THREADS", "4")
