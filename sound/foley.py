@@ -1,6 +1,8 @@
 """Close, middle and room microphones, modelled individually on the score clock."""
-from studio import *
-import sys
+import numpy as np
+from math import pi
+from scipy import signal, ndimage
+from studio import Reel, SR, env, filt, impulse, noise, normalize, phase, pitch, porcelain, rand, rms, room, smooth_ctrl, tau, time, zeros
 r=Reel('objects','current','air','field')
 def grit(at,d,amp,low,hi,pan=0,att=.08,rel=.25,mod=None,bus='air'):
     t=time(d)

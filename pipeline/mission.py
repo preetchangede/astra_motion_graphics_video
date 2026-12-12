@@ -1,7 +1,6 @@
 """Shared physical quantities. Equatorial circular orbit, no beta angle, cylindrical shadow.
 The flow and thermal model is intentionally a sizing example rather than flight hardware."""
 from pathlib import Path
-import numpy as np
 import math,json
 pi=math.pi
 earth=6371.

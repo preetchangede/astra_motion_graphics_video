@@ -4,7 +4,7 @@
 namespace valley {
 // Reproject each incoming scan line against the actual watershed geometry.
 inline V mapping(const Stage&s,float x,float y){
-    auto& m=reserve(s.device);
+    auto& m=reserve(s);
     V d=s.cam.dir(x,-y);
     V origin=s.cam.eye;
     float range=-origin.y/min(d.y,-.014f);

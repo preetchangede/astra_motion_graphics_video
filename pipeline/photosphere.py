@@ -1,6 +1,5 @@
 """Two signed flow directions, convection filaments and fine granulation.
 The renderer wraps this field around a sphere and advects it differentially."""
-from pathlib import Path
 import cv2
 import numpy as np
 cv2.setNumThreads(2)

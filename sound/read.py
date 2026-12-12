@@ -1,6 +1,6 @@
 """Record one line per take with a blended synthetic narrator. Run with the ONNX models in build/tts."""
 from pathlib import Path
-import os,sys
+import sys
 import numpy as np
 import soundfile as sf
 def script():
@@ -11,18 +11,19 @@ def script():
             rows.append((float(t),float(v),s))
     return rows
 def record():
-    import onnxruntime as ort
-    from kokoro_onnx import Kokoro
-    opts=ort.SessionOptions()
-    opts.intra_op_num_threads=3
-    opts.inter_op_num_threads=1
-    opts.add_session_config_entry("session.intra_op.allow_spinning","0")
-    sess=ort.InferenceSession("build/tts/kokoro-v1.0.onnx",opts,providers=['CPUExecutionProvider'])
-    k=Kokoro.from_session(sess,"build/tts/voices-v1.0.bin")
-    style=k.voices["af_heart"]*.56 + k.voices["af_nicole"]*.34 + k.voices["af_bella"]*.10
+    rows=script()
+    if any(not (Path('art/voice') / f'{i:02}.flac').exists() or 'all' in sys.argv or str(i) in sys.argv for i in range(len(rows))):
+        import onnxruntime as ort
+        from kokoro_onnx import Kokoro
+        opts=ort.SessionOptions()
+        opts.intra_op_num_threads=3
+        opts.inter_op_num_threads=1
+        opts.add_session_config_entry("session.intra_op.allow_spinning","0")
+        sess=ort.InferenceSession("build/tts/kokoro-v1.0.onnx",opts,providers=['CPUExecutionProvider'])
+        k=Kokoro.from_session(sess,"build/tts/voices-v1.0.bin")
+        style=k.voices["af_heart"]*.56 + k.voices["af_nicole"]*.34 + k.voices["af_bella"]*.10
     takes=Path("art/voice")
     takes.mkdir(parents=True,exist_ok=True)
-    rows=script()
     guide=np.zeros(24000*156,np.float32)
     for i,(t,v,s) in enumerate(rows):
         p=takes/f'{i:02}.flac'

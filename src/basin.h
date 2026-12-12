@@ -11,7 +11,7 @@ inline void camera(Stage&s) {
     if(t>=148.29f){
         s.grain=.131f;s.bloom=.059f;s.vignette=.14f;s.contrast=1;s.halation=.023f;s.exposure=1;return;
     }
-    auto&m=reserve(s.device);
+    auto&m=reserve(s);
     auto [eye,aim,hot,h,down,roll]=trajectory(t,m.fireY);
     s.cam.aim(eye,aim,h,roll);
     s.aux[0]=hot;
@@ -167,7 +167,7 @@ inline V trace(const Stage&s,const Reserve&m,V d,float& depth) {
     return material(s,m,r,p,d,depth);
 }
 inline void plate(Plate&p,const Stage&s){
-    const auto&m=reserve(s.device);
+    const auto&m=reserve(s);
     float u=s.param[25]>1?fract((s.param[24]+.5f)*.618034f)-.5f:0;
     float v=s.param[25]>1?(s.param[24]+.5f)/s.param[25]-.5f:0;
     int step=s.t>135.55f&&s.t<137.945f&&p.w>=1200?2:1;

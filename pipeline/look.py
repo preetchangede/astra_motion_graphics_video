@@ -1,5 +1,5 @@
 """Select exposures for a cut, draw a contact sheet and preserve full-size stills."""
-import argparse,os,subprocess,sys
+import argparse,os,subprocess
 import numpy as np
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont

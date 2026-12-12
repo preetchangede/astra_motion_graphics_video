@@ -21,7 +21,7 @@ inline void dispatch(Plate&p,const Stage&s){
             return exposed;
         }();
         const Plate& src=t<hold?p:still;
-        const Reserve&m=reserve(s.device);
+        const Reserve&m=reserve(s);
         const auto pose=trajectory(min(hold,t),m.fireY);
         Camera cam;
         cam.aim(pose.eye,pose.aim,pose.h,pose.roll);

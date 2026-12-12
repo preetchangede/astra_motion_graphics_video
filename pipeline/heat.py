@@ -1,5 +1,4 @@
 """A dimensionless heat field over a stylized one-centimetre die. Not a calibrated thermal test."""
-from pathlib import Path
 import numpy as np
 import cv2
 cv2.setNumThreads(1)

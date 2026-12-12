@@ -1,6 +1,5 @@
 """Fetch CC0 single notes from an immutable Git tree. The film is supplied with the selected notes."""
-import subprocess, hashlib, io
-import numpy as np
+import subprocess, io
 import soundfile as sf
 import urllib.parse
 from pathlib import Path

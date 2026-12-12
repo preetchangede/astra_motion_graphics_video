@@ -3,7 +3,7 @@ from functools import lru_cache
 from pathlib import Path
 from math import pi
 import numpy as np
-from scipy import signal, ndimage
+from scipy import signal
 import soundfile as sf
 
 SR=48000

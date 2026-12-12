@@ -1,5 +1,9 @@
 """Build stereo spaces and voice, then lay back print and undipped music-and-effects tracks."""
-from studio import *
+from pathlib import Path
+import numpy as np
+import soundfile as sf
+from scipy import ndimage, signal
+from studio import N, SR, env, filt, rms, room, time, zeros
 from read import script
 import sys
 import pyloudnorm as pyln
@@ -73,8 +77,9 @@ def layback():
     a=follower(y,.23,.154)
     duck=np.clip((a-.009)/.21,0,1)[:,None]
     print('Voice, music, sound    ',rms(y),rms(m),rms(s),flush=True)
-    for title,raw in [('mix',False),('instrumental',True)]:
+    for title,raw in [('mix',False),('instrumental',True),('score',True)]:
         a=m*.86+s*.85
+        if title=='score':a=m.copy()
         if not raw:
             a=(m*(1-.34*duck)+s*(1-.27*duck))*.79
             a-=filt(a,[526,4750],'bandpass')*(.122*duck)
@@ -94,6 +99,8 @@ def layback():
         print(title,'level before',round(L,2),'rms',rms(a),'max',np.max(abs(a)),round(gain.min(),3),flush=True)
         sf.write('build/'+title+'.wav',a,SR,subtype='PCM_24')
 if __name__=='__main__':
+    session.mkdir(parents=True,exist_ok=True)
+    Path('exports').mkdir(exist_ok=True)
     if 'voice' in sys.argv:read()
     if 'music' in sys.argv:music()
     if 'mix' in sys.argv:layback()

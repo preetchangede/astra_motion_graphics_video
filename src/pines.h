@@ -181,7 +181,7 @@ struct Reserve {
     Tree fir[kinds];
     RTCScene world=nullptr;
     float fireY=300;
-    explicit Reserve(RTCDevice dev) {
+    explicit Reserve(RTCDevice dev,bool nearby) {
         double start=omp_get_wtime();
         land.load();
         world=rtcNewScene(dev);
@@ -221,10 +221,10 @@ struct Reserve {
                 int kind=5*level+min(4,int(5*rng.f()));
                 // Younger growth at the near edge of a small forest clearing.
                 float clearing=sm(64,14,r)*sm(-11,8,z)*sm(34.f,11.f,abs(x-.395f*z));
-                height*=1-.55f*clearing;
+                if(nearby)height*=1-.55f*clearing;
                 // Limit only the leaders that would intersect the camera crane
                 // or its immediate line of sight. The rest remain at full height.
-                if(r<211.f&&z>0){
+                if(nearby&&r<211.f&&z>0){
                     for(const V& eye:corridor){
                         float q=(eye.x*x+eye.z*z)/(sq(eye.x)+sq(eye.z));
                         if(q<0||q>1.281f)continue;
@@ -245,7 +245,7 @@ struct Reserve {
             }
         }
         // Saplings amongst the older trees and around the fire break.
-        for(int i=0;i<677;i++){
+        if(nearby)for(int i=0;i<677;i++){
             float rr=rng.range(2.41f,26.f);
             V at=xz(rng.f()*tau,rr);
             at.y=land.get(at.x,at.z)-.12f;
@@ -264,5 +264,8 @@ struct Reserve {
     }
     ~Reserve(){rtcReleaseScene(world);}
 };
-inline const Reserve& reserve(RTCDevice dev) {static const Reserve woodland(dev);return woodland;}
+inline const Reserve& reserve(const Stage& s) {
+    if(s.t<134){static const Reserve wide(s.device,false);return wide;}
+    static const Reserve woodland(s.device,true);return woodland;
+}
 }

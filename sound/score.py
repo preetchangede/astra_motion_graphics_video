@@ -1,5 +1,6 @@
 """A ROOM WITH A VIEW · chamber and electronic score, composed on a 24 Hz picture clock."""
-from studio import *
+import numpy as np
+from studio import Reel, SR, airpad, bass, env, impulse, note, pitch, porcelain, rand, tau, time
 r=Reel('chamber','felt','glass','body','motor','strings')
 def bow(t,d,ch,a=.09,att=1,rel=1):
     for i,n in enumerate(ch):

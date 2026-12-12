@@ -49,13 +49,17 @@ inline void hazePass(Plate&p,const Stage&s) {
     float t=s.t;
     float show=wave(128.301f,130.67f,134.6f,135.57f,t)+wave(138.07f,139.396f,144.97f,146.731f,t);
     if(show<=0)return;
-    const auto& m=reserve(s.device);
-    static Occlusion wide(1800,15.0f,m,false),close(2576,.607f,m,true);
+    const auto& m=reserve(s);
+    static Occlusion wide(1800,15.0f,m,false);
+    auto& close=[&]()->const Occlusion&{
+        if(t<134){static Occlusion a(2576,.607f,m,true);return a;}
+        static Occlusion b(2576,.607f,m,true);return b;
+    }();
     int w=min(p.w/3,336),h=w*9/16;
     Grid<V> vapour(w,h);
     Grid<float> depth(w,h);
     bool local=t>137;
-    float narrow=sm(133.61f,137.0f,t);
+
     float off=s.param[24]/s.param[25];
     float dt=t-129.78f;
 #pragma omp parallel for schedule(dynamic,4)
@@ -122,6 +126,6 @@ inline void hazePass(Plate&p,const Stage&s) {
         float fade=clamp(p.z.at(i,j)/max(1.f,d0),.143f,1.421f);
         p.at(i,j)+=cloud*fade;
     }
-    (void)narrow;
+
 }
 }

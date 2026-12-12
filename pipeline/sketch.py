@@ -1,10 +1,9 @@
 """Moving storyboards and guide sound. Eight drawings per second."""
-import subprocess,math
+import subprocess
 from pathlib import Path
 from PIL import Image, ImageDraw,ImageFont
 from math import sin,cos,pi
 import numpy as np
-import scipy.io.wavfile as wav
 import soundfile as sf
 W,H=640,360
 font=ImageFont.truetype('art/type/IBMPlexMono-Regular.ttf',12)
@@ -81,6 +80,7 @@ for index,(interval,name) in enumerate(board):
                 ln((k,y+min(44,max(0,k-x))),(k+13,y+min(44,max(0,k+13-x))),A if i==8 else D,4)
         if i==16:
             earth(320,440,250)
+            prev=(0,0)
             for n in range(5):
                 x=40+n*130+60*q;y=160-80*sin(n*.72)
                 ring(x,y,7,L)
