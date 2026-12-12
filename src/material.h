@@ -1,10 +1,14 @@
 #pragma once
+#include "radiant.h"
+#include "flow.h"
 #include "powerdie.h"
 #include "panels.h"
 #include "hardware.h"
 void Stage::material(Mat& m,V p,V uv,V n,V d,V& e,V& N)const {
     if(m.kind==Iris){float u=uv.x,v=uv.y;float scratch=noise(u*62,v*619);float q=gl((v-.077f)*87)+gl((v-.87f)*213);m.albedo*=.671f+.18f*sin(3.1f*u)+.069f*scratch+.24f*q; m.kind=Metal;m.rough=.212f+.047f*scratch+.072f*q;return;}
     if(m.kind==Aperture){float r=sqrtf(uv.x*uv.x+uv.z*uv.z);float l=sin(r*2171);m.albedo*=.87f+.156f*l;m.kind=Metal;m.rough=.291f+.025f*l;return;}
+    if(m.kind==Pad){radiant::coat(*this,m,p,uv,e,N);return;}
+    if(m.kind==Cooling){coolant::wet(*this,m,p,uv,e,N);return;}
     if(m.kind==Screen||m.kind==Board||m.kind==Lane){furnace::thermal(*this,m,p,uv,e,N);return;}
     if(m.kind==Cell){siliconCell(*this,m,p,uv,d,n,e,N);return;}
     if(m.kind==Foil){foilMetal(m,p,uv,n,N);return;}
