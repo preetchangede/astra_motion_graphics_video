@@ -1,5 +1,6 @@
 #pragma once
 #include "basin.h"
+#include "plume.h"
 #include "font.h"
 namespace valley {
 // The pixel at the centre of the instrument is registered to the clearing,
@@ -100,6 +101,7 @@ inline void spectrometer(Plate&p,const Stage&s){
     p.disk(pt,62,amber*(.058f*lock*(1-6*min(reveal,1.f/6.f))));
 }
 inline void anomaly(Plate&p,const Stage&s){
+    if(s.t>=138)wildfire(p,s);
     if(s.t<139.38f)spectrometer(p,s);
 }
 }

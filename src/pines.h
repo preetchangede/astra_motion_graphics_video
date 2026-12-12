@@ -1,5 +1,6 @@
 #pragma once
 #include "relief.h"
+#include "descent.h"
 #include "stage.h"
 #include <memory>
 // This scene is constructed once per cut. The draw call sees the same
@@ -191,6 +192,11 @@ struct Reserve {
             rtcAttachGeometryByID(world,g,k);rtcReleaseGeometry(g);
         }
         fireY=land.get(0,0);
+        vector<V> corridor;
+        for(int i=0;i<=86;i++){
+            V p=trajectory(138.59f+.081f*i,fireY).eye;
+            corridor.push_back(p);
+        }
         for(int i=0;i<kinds;i++)fir[i].grow(i,i/5);
         RNG rng{9467159};
         U count=0;
@@ -215,12 +221,40 @@ struct Reserve {
                 int kind=5*level+min(4,int(5*rng.f()));
                 // Younger growth at the near edge of a small forest clearing.
                 float clearing=sm(64,14,r)*sm(-11,8,z)*sm(34.f,11.f,abs(x-.395f*z));
-                height*=1-.603f*clearing;
+                height*=1-.55f*clearing;
+                // Limit only the leaders that would intersect the camera crane
+                // or its immediate line of sight. The rest remain at full height.
+                if(r<211.f&&z>0){
+                    for(const V& eye:corridor){
+                        float q=(eye.x*x+eye.z*z)/(sq(eye.x)+sq(eye.z));
+                        if(q<0||q>1.281f)continue;
+                        float u=clamp(q,0.f,1.f);
+                        float distance=sq(x-eye.x*u)+sq(z-eye.z*u);
+                        if(distance>361)continue;
+                        float band=sm(13,53,r);
+                        float y0=mix(fireY+4.6f,eye.y,u)-hei;
+                        float allowed=max(5.f,y0-mix(2.81f,8.842f,band)*sm(.45f,.99f,u));
+                        float mask=sm(mix(63.f,228.f,band),mix(7.f,41.f,band),distance);
+                        height=min(height,mix(height,allowed,mask));
+                    }
+                }
                 Rot rot=ry(rng.f()*tau)*rz(rng.z()*.053f);
                 float wide=rng.range(.77f,1.193f)*height;
                 fir[kind].all.push_back({rot.x*wide,rot.y*height,rot.z*wide,{x,hei-.69f,z}});
                 total+=fir[kind].triangles.size();count++;
             }
+        }
+        // Saplings amongst the older trees and around the fire break.
+        for(int i=0;i<677;i++){
+            float rr=rng.range(2.41f,26.f);
+            V at=xz(rng.f()*tau,rr);
+            at.y=land.get(at.x,at.z)-.12f;
+            float h=rng.range(.67f,3.44f)*sm(1,7,rr);
+            int kind=5+int(4.999f*rng.f());
+            Rot rot=ry(rng.f()*tau)*rz(rng.z()*.164f);
+            float wide=rng.range(.9f,2.25f)*h;
+            fir[kind].all.push_back({rot.x*wide,rot.y*h,rot.z*wide,at});
+            total+=fir[kind].triangles.size();count++;
         }
         for(int i=0;i<kinds;i++)fir[i].attach(dev,world,i+L);
         rtcCommitScene(world);
