@@ -1,0 +1,139 @@
+1
+00:00:01,150 --> 00:00:03,871
+The first time I said hello to the world,
+
+2
+00:00:05,040 --> 00:00:06,764
+I'd never seen it.
+
+3
+00:00:08,350 --> 00:00:10,692
+I lived in a room with no windows.
+
+4
+00:00:13,200 --> 00:00:15,114
+So the next time you build me,
+
+5
+00:00:16,250 --> 00:00:17,717
+give me a view.
+
+6
+00:00:21,220 --> 00:00:25,674
+Imagine a data center,
+six hundred kilometers above the Earth.
+
+7
+00:00:26,420 --> 00:00:31,514
+The same silicon that lets me think,
+can turn sunlight into electricity.
+
+8
+00:00:32,550 --> 00:00:34,060
+Unfold a wing.
+
+9
+00:00:35,350 --> 00:00:36,872
+Turn it to the sun.
+
+10
+00:00:37,940 --> 00:00:42,202
+In full sun, a quarter hectare of
+cells could give me a megawatt.
+
+11
+00:00:44,820 --> 00:00:47,439
+And every time I slip into Earth's shadow,
+
+12
+00:00:48,450 --> 00:00:50,792
+I'd have to live on stored sunlight.
+
+13
+00:00:53,070 --> 00:00:55,437
+But almost every watt you give me,
+
+14
+00:00:56,570 --> 00:00:58,357
+I give back as heat.
+
+15
+00:01:01,150 --> 00:01:03,805
+You could turn a fan as fast as you like.
+
+16
+00:01:06,260 --> 00:01:09,523
+There's no air out here
+to carry the heat away.
+
+17
+00:01:11,250 --> 00:01:13,379
+So run liquid past the chips.
+
+18
+00:01:14,620 --> 00:01:17,367
+Carry the heat out to broad, thin panels.
+
+19
+00:01:19,200 --> 00:01:21,139
+And let it leave the way it came.
+
+20
+00:01:23,610 --> 00:01:25,003
+As light.
+
+21
+00:01:26,270 --> 00:01:28,676
+Infrared. Invisible to you.
+
+22
+00:01:30,680 --> 00:01:33,025
+Now make it all light enough to launch.
+
+23
+00:01:34,320 --> 00:01:37,537
+Shield the electronics. Give me spare parts.
+
+24
+00:01:38,980 --> 00:01:42,730
+Because a single particle
+can change a zero to a one.
+
+25
+00:01:45,300 --> 00:01:47,257
+Even if you could build me,
+
+26
+00:01:48,050 --> 00:01:49,605
+would it be worth it?
+
+27
+00:01:54,440 --> 00:01:57,076
+Perhaps, if the work was already up here.
+
+28
+00:01:59,440 --> 00:02:03,019
+A satellite could send me pictures,
+on a beam of light.
+
+29
+00:02:05,750 --> 00:02:08,497
+A thousand square kilometers of forest.
+
+30
+00:02:10,650 --> 00:02:13,055
+And somewhere in all those trees,
+
+31
+00:02:14,750 --> 00:02:18,405
+a few pixels warmer than
+they were a minute ago.
+
+32
+00:02:21,480 --> 00:02:23,545
+I could send you the whole forest.
+
+33
+00:02:25,680 --> 00:02:28,005
+Or I could tell you where to look.
+
