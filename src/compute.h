@@ -119,6 +119,7 @@ void package(Stage&s){
 }
 }
 #include "card.h"
+#include "fleet.h"
 void Stage::compute(){
  using namespace engine;
  using lab::path;
@@ -146,7 +147,10 @@ void Stage::compute(){
  light.dark=.061f+.04f*drop;ao=1.34f;grain=.72f;vignette=.58f;
  contrast=1.085f;exposure=.759f+.07f*small;
  bloom=.124f+.046f*small;halation=.078f-.038f*small;
- engine::package(*this);
- circuitry(*this);
- cooler(*this);
+ if(t<38.21f){
+  engine::package(*this);
+  circuitry(*this);
+  cooler(*this);
+ }
+ fleet(*this);
 }

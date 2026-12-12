@@ -1,5 +1,6 @@
 #pragma once
 #include "stage.h"
+namespace engine{inline V blade(const Stage&,V,V,V,float,Mat);}
 // Geometric softboxes in a virtual black studio. A change of position
 // changes the reflected strip, even on two parallel metal faces.
 inline float rectLight(float x,float y,float a,float b,float soft){
@@ -45,6 +46,7 @@ V Stage::sky(V d)const{
  if(chapter==1){
   c+=honey*(.037f*param[0]*gl((u+.24f)*2.4f)*gl(v*3.6f-.3f));
  }
+ if(chapter==4&&t>39.75f)c+=cyan*(.014f*gl(u*5)*gl(v*7));
  if(chapter==2){
   c+=ember*(param[0]*.26f*gl(3*v+1.13f)*g(1.6f*u));
  }
@@ -64,7 +66,23 @@ V Stage::trace(V o,V d,float& depth,int bounce)const{
  V n=a.n*w+b.n*c.u+e.n*c.v;
  if(n.len2()<.01f)n=c.normal;
  n=norm(n);if(dot(n,d)>0)n=-n;
+ if(m.kind==Ghost)return engine::blade(*this,p,uv,n,depth,m);
  if(m.kind==Quartz&&!bounce)return inQuartz(p,d,n,uv,m);
+ if(m.kind==Window&&!bounce){
+  // The grazing aisle floor is a real secondary view. Its reflections
+  // are allowed to reach much further than those on a chip bevel.
+  float scratch=noise(p.x*2.66f,p.z*186.7f);
+  float patina=noise(p.x*6,p.z*.29f);
+  V normal=norm(n+V{scratch*.0027f,0,patina*.0041f});
+  V rr=reflect(d,normal);
+  float probe;V c=trace(p+n*.001f,rr,probe,1);
+  float theta=pow4(sat(1+dot(n,d)));
+  float mixdown=.24f+.055f*scratch+.17f*theta;
+  float grad=.58f+.42f*sm(1.f,13.f,abs(p.z-20));
+  float end=sat(probe*.0065f);
+  if(probe>1e9f)c={.006f,.022f,.036f};
+  return c*((1-.57f*end)*mixdown*grad)+frost*(.0038f+.001f*scratch);
+ }
  V emit,shaded=n;
  material(m,p,uv,n,d,emit,shaded);
  V r=reflect(d,shaded);

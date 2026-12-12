@@ -36,6 +36,19 @@ void Plate::overlay(const Stage& s){
   }
  }
  siliconprint::reprint(*this,s);
+ if(s.t>=39.766f&&s.t<42){
+  V van=project(s.cam,s.cam.eye+X*235);
+  float a=sm(39.79f,40.23f,s.t);
+  float flash=gl((s.t-40.448f)*9)+gl((s.t-41.186f)*9);
+  #pragma omp parallel for schedule(static)
+  for(int j=0;j<h;j++)for(int i=0;i<w;i++){
+   float dx=(i-van.x)/h,dy=(j-van.y)/h;
+   float r=sq(dx)+sq(.73f*dy);
+   float atmospheric=.084f/(1+124*r)+.36f/sq(1+683*r);
+   float lift=flash*.019f*gl(dy*3)*sm(.07f,.61f,abs(dx));
+   at(i,j)+=mix(cyan,frost,.29f)*((atmospheric+lift)*a);
+  }
+ }
  if(s.chapter>=4)neurons(s);
 }
 static const V jitter[]={{-.22f,.18f,0},{.22f,-.18f,0},{-.36f,-.31f,0},{.36f,.31f,0},{.04f,-.42f,0},{-.04f,.42f,0},{.455f,-.035f,0},{-.455f,.035f,0}};
