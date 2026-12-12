@@ -78,6 +78,7 @@ void surface(const Stage&s,Mat&m,V p,V uv,V n,V d,V&emit,V&normal){
  }else if(m.kind==Cut){
   emit=warm*(m.a*11.32f);
  }else if(m.kind==Wafer){
+  if(s.chapter==3)p=V{uv.x,1.53245f,uv.z};
   float u=uv.x,v=uv.z;
   float r=root(u*u+v*v);
   float incidence=sat(-dot(n,d)),falloff=sq(1-incidence);
@@ -92,7 +93,7 @@ void surface(const Stage&s,Mat&m,V p,V uv,V n,V d,V&emit,V&normal){
   float phase=3.67f*spec+2.49f*sweep+.43f*g2+1.12f*uv.z;
   V spectrum=interference(phase)*.77f+interference(-phase*1.62f)*.223f;
   V tint=V(.032f)+frost*.11f+spectrum*(.63f+.49f*falloff);
-  float scale=s.h*.043f*s.cam.focal/(s.cam.eye-p).len();
+  float scale=s.chapter==3?3219.f:s.h*.043f*s.cam.focal/(s.cam.eye-p).len();
   Pattern detail=layout(u/.042f,v/.04725f,scale);
   float cell=randf(int(floorf(u/.042f)+47*floorf(v/.04725f)+1515));
   float lith=(.36f*cell+.81f*detail.wire)*(.54f+.46f*detail.large);
@@ -122,4 +123,23 @@ void surface(const Stage&s,Mat&m,V p,V uv,V n,V d,V&emit,V&normal){
 void Stage::material(Mat &m,V p,V uv,V n,V d,V&emit,V&normal)const{
  if(m.kind==Liquid||m.kind==Boule||m.kind==Cut||m.kind==Wafer)
   coatings::surface(*this,m,p,uv,n,d,emit,normal);
+ if(chapter==3&&(m.kind==Metal||m.kind==Black)){
+  // Brush marks are much longer along a machined edge than across it.
+  float a=dot(uv,V{1,.58f,.014f}),b=dot(uv,V{.0011f,.73f,1});
+  float satin=noise(a*581,b*21)*.64f+noise(a*34,b*286)*.36f;
+  float fleck=noise(a*1053,b*881);
+  m.rough+=.02f*satin+.013f*fleck;
+  m.albedo*=1+.105f*satin+.048f*fleck;
+  normal=norm(n+V{satin*.005f,fleck*.004f,satin*.003f});
+ }
+ if(m.kind==Lane){
+  float x=m.a==0?p.x:p.z;
+  float front=m.a==0?27.83f+.069f*m.b:28.59f+.065f*m.b;
+  float q=(t-front)*12.7f-x;
+  float current=gl(q*2.44f)+sm(0,.33f,q)*g(q*.56f)*.36f;
+  float wake=sm(27.38f,28.93f,t)*(.5f+.5f*sinf(m.b*14.7f));
+  float top=abs(dot(n,Y));
+  emit=cyan*((3.9f*current+.077f*wake)*(.21f+.79f*top));
+  if(t<27.12f)emit*=sm(26.82f,27.12f,t);
+ }
 }
