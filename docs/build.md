@@ -31,7 +31,7 @@ make workprint
 ```
 
 * `build/boards.mp4` is the original moving storyboard at eight drawings per second, with guide sound.
-* `build/mix.wav` and `build/instrumental.wav` are the narrated print and the music-and-effects print. `build/score.wav` is the score alone. All three are 24-bit PCM. `make album` writes lossless FLAC editions.
+* `build/mix.wav` and `build/instrumental.wav` are the narrated print and the music-and-effects print. `build/score.wav` is the score alone. All three are 24-bit PCM. `make album` writes lossless FLAC editions and an isolated effects mix. `make stems` exports the eleven individual session buses as aligned 24-bit FLACs in a ZIP. The buses precede the final automation, shared reverberation and mastering.
 * `build/Screening.mp4` is a 960 × 540 review with the current mix. The editor uses finished frames where present and makes single exposures for the missing shots. This is a useful intermediate cut. It takes a while to make all 3,744 pictures from scratch.
 
 Inspect a single transition much faster.
@@ -75,6 +75,7 @@ After a change affecting every shot, run `python3 pipeline/render.py --force`. A
 | `make master` | ProRes 422 HQ MOV with both 24-bit PCM mixes |
 | `make archive` | Higher-rate H.264 MP4 at CRF 12 with both mixes |
 | `make gallery` | Full-frame stills and a 13-second moving extract |
+| `make scorecard` | Colour strip of the final negative and amplitude envelopes of the eleven session tracks |
 | `make review` | Time-coded contact sheets and per-frame change measurements from the H.264 movie |
 | `make verify` | Full picture and audio decode of every delivered MP4 and MOV in `exports/` |
 

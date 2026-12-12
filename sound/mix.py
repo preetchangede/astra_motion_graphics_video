@@ -1,13 +1,14 @@
 """Build stereo spaces and voice, then lay back print and undipped music-and-effects tracks."""
 
-from pathlib import Path
-import numpy as np
-import soundfile as sf
-from scipy import ndimage, signal
-from studio import N, SR, env, filt, rms, room, time, zeros
-from read import script
 import sys
+from pathlib import Path
+
+import numpy as np
 import pyloudnorm as pyln
+import soundfile as sf
+from read import script
+from scipy import ndimage, signal
+from studio import SR, N, env, filt, rms, room, time, zeros
 
 session = Path("build/session")
 
@@ -28,6 +29,7 @@ def read():
     for j, (at, _, line) in enumerate(script()):
         f = Path("art/voice") / f"{j:02}.flac"
         y, sr = sf.read(f, dtype="f")
+        assert sr == SR // 2 and y.ndim == 1, f
         y = signal.resample_poly(y, 2, 1)
         y = filt(y, 85, "highpass")
         # De-ess before the broadband compressor.
@@ -82,7 +84,7 @@ def music():
     sf.write(session / "music.wav", tracks, SR, subtype="FLOAT")
 
 
-def layback():
+def layback(only_effects=False):
     m = load("music")
     y = load("voice")
     if (session / "fx.wav").is_file():
@@ -98,10 +100,15 @@ def layback():
     a = follower(y, 0.23, 0.154)
     duck = np.clip((a - 0.009) / 0.21, 0, 1)[:, None]
     print("Voice, music, sound    ", rms(y), rms(m), rms(s), flush=True)
-    for title, raw in [("mix", False), ("instrumental", True), ("score", True)]:
+    prints = [("mix", False), ("instrumental", True), ("score", True)]
+    if only_effects:
+        prints = [("effects", True)]
+    for title, raw in prints:
         a = m * 0.86 + s * 0.85
         if title == "score":
             a = m.copy()
+        if title == "effects":
+            a = s.copy()
         if not raw:
             a = (m * (1 - 0.34 * duck) + s * (1 - 0.27 * duck)) * 0.79
             a -= filt(a, [526, 4750], "bandpass") * (0.122 * duck)
@@ -110,7 +117,9 @@ def layback():
         a *= env(u, 0.093, 0.67)[:, None]
         meter = pyln.Meter(SR)
         L = meter.integrated_loudness(a)
-        a *= 10 ** ((-14.7 - L) / 20)
+        # Let individual mechanical transients retain the larger crest factor.
+        level = -18.6 if title == "effects" else -14.7
+        a *= 10 ** ((level - L) / 20)
         limit = 10 ** (-1.65 / 20)
         m1 = np.max(abs(a), axis=1)
         pk = follower(m1, 0.045, 0.011, True)
@@ -141,3 +150,5 @@ if __name__ == "__main__":
         music()
     if "mix" in sys.argv:
         layback()
+    if "effects" in sys.argv:
+        layback(only_effects=True)

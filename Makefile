@@ -5,7 +5,7 @@ export OMP_NUM_THREADS ?= 4
 export OMP_WAIT_POLICY ?= PASSIVE
 export OPENBLAS_NUM_THREADS = 1
 
-.PHONY: all prepare atlas test boards sound album workprint render gallery share hevc master archive review verify
+.PHONY: all prepare atlas test boards sound album stems workprint render gallery scorecard share hevc master archive review verify
 all: prepare
 prepare: build/film atlas build/type.bin build/sun.bin build/thermal.bin build/valley.bin
 
@@ -43,12 +43,16 @@ build/mix.wav: $(wildcard sound/*.py sound/*.txt art/voice/*.flac art/ensemble/*
 	$(PYTHON) sound/mix.py voice music mix
 album: sound
 	$(PYTHON) sound/album.py
+stems: sound
+	$(PYTHON) sound/stems.py
 workprint: prepare sound
 	$(PYTHON) pipeline/animatic.py
 render: prepare
 	$(PYTHON) pipeline/render.py
 gallery: render
 	$(PYTHON) pipeline/gallery.py
+scorecard: render sound
+	$(PYTHON) pipeline/scorecard.py
 share hevc master archive: render sound
 	$(PYTHON) pipeline/encode.py $@
 review:
