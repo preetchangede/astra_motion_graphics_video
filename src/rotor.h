@@ -20,7 +20,8 @@ inline void build(Stage&s) {
     float h=2.42f+.4f*broad-.55f*thin-1.68f*ez(68.39f,70.22f,t);
     float yaw=.28f*sin((t-60)*.91f)-.86f*sm(68.41f,70.19f,t);
     V eye=rz(yaw)*rx(-pitch)*Z*(h*(2.47f-.83f*broad+.82f*thin));
-    s.cam.aim(eye,{},h,-.462f*broad-.74f*thin+.81f*sm(68.42f,70,t),{0,.89f,-.39f});
+    V bearing=Z*(.146f*ez(69.098f,69.981f,t));
+    s.cam.aim(eye+bearing,bearing,h,-.462f*broad-.74f*thin+.81f*sm(68.42f,70,t),{0,.89f,-.39f});
     s.cam.aperture=2.4f+6*sm(63,64,t)+5*sm(68.24f,70,t);
     s.ao=.78f;
     s.light.intensity=.82f;s.light.key=V{.95f,.97f,1};
@@ -109,6 +110,35 @@ inline V project(Plate&p,const Stage&s,V obj){
 }
 inline void whirl(Plate&p,const Stage&s){
     float t=s.t;
+    if(t>=69.411f){
+        // A thin film of blue passes over the bearing before it becomes
+        // the inlet of the cold plate. Hold the centres to the same axis.
+        float q=sm(69.411f,70.f,t);
+        V pos=p.project(s.cam,Z*.146f);
+        V light=V{.031f,.415f,.931f}*q;
+        float close=ez(69.57f,70.f,t);
+        for(int j=0;j<p.h;j++)for(int i=0;i<p.w;i++){
+            float r2=sq((i-pos.x)/p.h)+sq((j-pos.y)/p.h);
+            p.at(i,j)*=1-.936f*close*sm(.06f,.212f,r2);
+        }
+        for(int b=0;b<3;b++)for(int lane=-7;lane<=7;lane++){
+            float f=lane/7.f;
+            V prev;
+            for(int j=0;j<=361;j++){
+                float x=j/361.f;
+                float a=1.621f*(t-69.91f)+tau*(b/3.f+x*1.37f)-4.979f*q+.46f*f;
+                float r=mix(.163f,.012f,x)+.007f*f*sinf(9*t+x*7);
+                V pt=p.project(s.cam,Z*.146f+cir(a,r));
+                float gate=sm(x-.063f,x+.3f,q)*sm(.04f,.32f,x);
+                if(j&&gate>0)p.line(prev,pt,light*(.086f+.171f*x)*gate*(1-.91f*abs(f)),1.41f);
+                prev=pt;
+            }
+        }
+        p.disk(pos,264.f,light*(.123f*close));
+        p.disk(pos,77.f,light*(.09f*q));
+        p.disk(pos,15.f,light*(.92f*q));
+        p.filament(pos,3.21f,V{.496f,.78f,1.17f}*(3.674f*sm(69.819f,70.011f,t)));
+    }
     float k=ez(58.02f,60.36f,t);
     float shape=wave(57.46f,59.14f,60.08f,61.39f,t);
     float heat=sm(59.98f,58.15f,t);

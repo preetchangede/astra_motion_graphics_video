@@ -80,6 +80,27 @@ inline void foil(Stage&s){
         s.light.bounce=.27f;
         s.exposure=sm(32.16f,32.87f,t)*(.94f+.2f*q);
         s.power=.42f+.57f*pitch;
+        // Carry the wide camera all the way to the lower wing. The centre
+        // of the same leaf is now the point of origin in the next shot.
+        float dive=ez(37.011f,37.769f,t);
+        if(dive>0){
+            float phase=(t-37.75f)/6.25f;
+            float w=sm(37.2f,42.23f,t);
+            float yaw=mix(-.012f-1.05f*sin(pi*q)+.59f*q,.91f-1.11f*w,dive);
+            float tilt=mix(.33f-.81f*q+.86f*pitch,1.29f-1.04f*w,dive);
+            float roll=mix(-.196f+.463f*sin(q*pi)+.152f*pitch,.34f-.82f*w,dive)-.281f*sin(pi*dive);
+            turn*=1-dive;
+            float h=expf(mix(log(aperture),-.36f+.11f*phase,dive));
+            V focus=mix(at,V{17.47f+5*phase,1.5f-1.59f*phase,-.032f},dive);
+            float f=mix(2.56f-.86f*q,1.42f+1.05f*w,dive);
+            s.cam.aim(focus+ry(yaw)*rx(-tilt)*Z*(h*f),focus,h,roll);
+            s.cam.aperture=13.f*sq(dive);
+            s.light.blade=mix(s.light.blade,-2.41f+3.87f*phase,dive);
+            s.light.bounce=mix(s.light.bounce,.13f,dive);
+            s.solar=norm(mix(s.solar,V{-.46f+.34f*phase,.14f,1},dive));
+            s.exposure=mix(s.exposure,.915f,dive);
+            s.space=mix(s.space,.96f,dive);
+        }
         ribbon(s,7,fold,turn,1);
     }else if(t<44.f){
         float q=lin(37.75f,44,t),dolly=ez(38.52f,42.05f,t);
