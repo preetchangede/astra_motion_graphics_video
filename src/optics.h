@@ -8,7 +8,7 @@ inline float rectLight(float x, float y, float a, float b, float soft) {
 V Stage::environment(V p, V dir, float rough) const {
     V d = light.turn * dir;
     V q = light.turn * p;
-    q*=param[31]>0 ? param[31] : 1;
+    q *= param[31] > 0 ? param[31] : 1;
     float sc = .014f + rough * rough * .93f;
     V c = light.ambient;
     float x = d.x + .094f * q.x, z = d.z + .094f * q.z, y = d.y + .094f * q.y;
@@ -37,15 +37,15 @@ V Stage::environment(V p, V dir, float rough) const {
     }
     if (d.y < 0) c += light.low * (sq(d.y) * (.12f + 1.1f * gl((z + .12f) / (.24f + sc))));
     c += light.fill * (.054f * g((d.y - .25f) / .47f));
-    if(space>0.f) {
-        float rough2=sq(rough);
-        float l=sat(dot(dir,solar)), e=dot(dir,earthward);
-        float br=gl((1-l)/(.004f+rough2*.21f));
-        float edge=sm(.24f-rough,.33f+rough,e);
-        V reflection=V{.24f,.52f,1.f}*(edge*.31f)+one*.004f;
-        reflection+=frost*(.38f*gl((e-.3f)/(.05f+rough))+.24f*pow5(sat(e)));
-        reflection+=warm*(br*power*(.42f+1/(rough2+.019f))+.032f*power*pow4(l));
-        c=mix(c,reflection+c*.21f,space);
+    if (space > 0.f) {
+        float rough2 = sq(rough);
+        float l = sat(dot(dir, solar)), e = dot(dir, earthward);
+        float br = gl((1 - l) / (.004f + rough2 * .21f));
+        float edge = sm(.24f - rough, .33f + rough, e);
+        V reflection = V{.24f, .52f, 1.f} * (edge * .31f) + one * .004f;
+        reflection += frost * (.38f * gl((e - .3f) / (.05f + rough)) + .24f * pow5(sat(e)));
+        reflection += warm * (br * power * (.42f + 1 / (rough2 + .019f)) + .032f * power * pow4(l));
+        c = mix(c, reflection + c * .21f, space);
     }
     return c * light.intensity;
 }
@@ -53,12 +53,13 @@ V Stage::sky(V d) const {
     float u = dot(cam.right, d) * cam.focal, v = dot(cam.up, d) * cam.focal;
     V c = light.ambient * (.18f + .48f * g(1.4f * u) * g(2.1f * v));
     c += light.sky * (.045f * gl(1.6f * u + .63f) * gl(v * 1.5f - .51f));
-    if(planet.active){
+    if (planet.active) {
         float occ;
-        V ray=planet.view*V{dot(cam.right,d),dot(cam.up,d),-dot(cam.front,d)};
-        if(param[8]!=0)ray=norm(ray-X*(-ray.z*param[8]/planet.focal));
-        c=planet.emit(ray,occ)*planet.light;
-    }else if(space>0)c=mix(c,V{.00023f,.00037f,.00075f},space);
+        V ray = planet.view * V{dot(cam.right, d), dot(cam.up, d), -dot(cam.front, d)};
+        if (param[8] != 0) ray = norm(ray - X * (-ray.z * param[8] / planet.focal));
+        c = planet.emit(ray, occ) * planet.light;
+    } else if (space > 0)
+        c = mix(c, V{.00023f, .00037f, .00075f}, space);
     return c;
 }
 V Stage::trace(V o, V d, float& depth, int bounce) const {
@@ -101,11 +102,12 @@ V Stage::trace(V o, V d, float& depth, int bounce) const {
     float rough = m.rough;
     V brdf = environment(p, r, rough);
     V keyDir = light.turn.inv() * V{-.4264f, .8528f, .3015f};
-    if(space>0)keyDir=solar;
+    if (space > 0) keyDir = solar;
     float lambert = sat(.91f * dot(shaded, keyDir) + .09f);
     float horizon = sat(.5f + .5f * shaded.y);
     float visibility = 1;
-    if (!bounce && lambert > .035f && light.shadow > 0 && blocked(scene, p + n * .00012f, keyDir, space>0 ? 300.f : 16.f))
+    if (!bounce && lambert > .035f && light.shadow > 0 &&
+        blocked(scene, p + n * .00012f, keyDir, space > 0 ? 300.f : 16.f))
         visibility = 1 - light.shadow;
     V bounceColor;
     if (!bounce && light.bounce > .001f && rough < .46f && dot(r, n) > 0) {
@@ -120,19 +122,19 @@ V Stage::trace(V o, V d, float& depth, int bounce) const {
     }
     float flat = sm(.11f, .68f, rough);
     V diffuse = light.key * (lambert * visibility * .62f) + light.fill * (horizon * .18f) + V(light.dark);
-    if(space>0){
-        float lam=sat(dot(shaded,solar));
-        V sunlight=V{1.f,.906f,.805f}*(lam*visibility*power*1.26f);
-        V blue=V{.061f,.132f,.273f}*(.13f+.88f*sat(.65f*dot(shaded,earthward)+.35f));
-        diffuse=mix(diffuse,blue+sunlight+V(.017f),space);
-        if(visibility<1)brdf*=.46f+.54f*visibility;
+    if (space > 0) {
+        float lam = sat(dot(shaded, solar));
+        V sunlight = V{1.f, .906f, .805f} * (lam * visibility * power * 1.26f);
+        V blue = V{.061f, .132f, .273f} * (.13f + .88f * sat(.65f * dot(shaded, earthward) + .35f));
+        diffuse = mix(diffuse, blue + sunlight + V(.017f), space);
+        if (visibility < 1) brdf *= .46f + .54f * visibility;
     }
     brdf = brdf * (1 - .51f * flat);
     V color;
     if (m.kind == Die) {
-        V key=brdf*(.022f+.44f*grazing);
-        color=m.albedo*(diffuse*.37f+V(.023f))+key*(1.f/(1.f+.41f*key.lum()));
-    }else if (m.kind == Porcelain || m.kind == Carbon) {
+        V key = brdf * (.022f + .44f * grazing);
+        color = m.albedo * (diffuse * .37f + V(.023f)) + key * (1.f / (1.f + .41f * key.lum()));
+    } else if (m.kind == Porcelain || m.kind == Carbon) {
         color = m.albedo * diffuse + brdf * (.023f + .46f * grazing);
     } else if (m.kind == Black || m.kind == Board || m.kind == Die || m.kind == Cap || m.kind == Panel) {
         color = m.albedo * (diffuse * .55f + brdf * .57f) + brdf * (.069f + .61f * grazing);

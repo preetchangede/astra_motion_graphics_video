@@ -79,8 +79,8 @@ struct Stage {
     int w, h, quality;
     Planet planet;
     Camera cam;
-    float space=0, power=1;
-    V solar=norm(V{-.55f,.81f,.53f}),earthward=-Y;
+    float space = 0, power = 1;
+    V solar = norm(V{-.55f, .81f, .53f}), earthward = -Y;
     LightRig light;
     float exposure = 1, black = 0, bloom = .19f, halation = .09f, grain = 1, ao = 1, contrast = 1;
     float vignette = .42f, dispersion = .24f;
@@ -254,7 +254,7 @@ struct Stage {
         assert(state.empty());
         if (faces.empty()) return;
         scene = rtcNewScene(device);
-        rtcSetSceneBuildQuality(scene, t<52?RTC_BUILD_QUALITY_LOW:RTC_BUILD_QUALITY_MEDIUM);
+        rtcSetSceneBuildQuality(scene, t < 52 ? RTC_BUILD_QUALITY_LOW : RTC_BUILD_QUALITY_MEDIUM);
         RTCGeometry geom = rtcNewGeometry(device, RTC_GEOMETRY_TYPE_TRIANGLE);
         rtcSetSharedGeometryBuffer(geom, RTC_BUFFER_TYPE_VERTEX, 0, RTC_FORMAT_FLOAT3, vertices.data(), 0,
                                    sizeof(Vertex), vertices.size());
