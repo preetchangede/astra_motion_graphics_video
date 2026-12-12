@@ -1,5 +1,6 @@
 #pragma once
 #include "pines.h"
+#include "aerosol.h"
 #include "post.h"
 #include "space.h"
 namespace valley {
@@ -29,7 +30,7 @@ inline void camera(Stage&s) {
     float q=spline(t,{{124,10.157f,-.051f},{126.6f,10.0739f,-.034f},{128.1f,9.804f,-.451f},{130,8.111f,-.981f},{132.55f,6.638f,-.338f},{134,6.17f,-.51f},{136.6f,5.19f,-.18f},{138.14f,4.94f,-.31f},{140,4.18f,-.272f},{142.12f,3.663f,-.096f},{143.62f,3.636f,.16f},{145.24f,4.226f,.48f},{147.25f,5.866f,.38f}});
     float h=expf(q);
     float yaw=spline(t,{{124,-.394f,.06f},{127,-.198f,.09f},{131,.62f,.18f},{133,.86f,.062f},{134.63f,.89f,.081f},{137.6f,1.61f,.18f},{140.1f,.852f,-.214f},{144,.226f,-.128f},{147,-.217f,0}});
-    float down=spline(t,{{124,1.521f,-.019f},{127.13f,1.417f,-.099f},{130.62f,.331f,-.12f},{132.4f,.201f,.007f},{133.803f,.32f,.279f},{136.81f,1.295f,-.033f},{139.57f,.354f,-.162f},{142.64f,.174f,-.013f},{144.09f,.227f,.121f},{146.33f,.61f,0}});
+    float down=spline(t,{{124,1.521f,-.019f},{127.13f,1.417f,-.099f},{130.62f,.268f,-.113f},{132.4f,.171f,.009f},{133.803f,.32f,.279f},{136.81f,1.295f,-.033f},{139.57f,.354f,-.162f},{142.64f,.213f,-.013f},{144.09f,.227f,.121f},{146.33f,.61f,0}});
     float roll=spline(t,{{124,0,0},{127.4f,-.054f,-.039f},{129.46f,-.164f,.007f},{131.73f,.013f,.027f},{134,0,.0f},{136.51f,-.068f,0},{139.74f,.014f,-.008f},{142,0,0}});
     float focal=spline(t,{{124,2.86f,-.184f},{127,2.32f,-.4f},{130.94f,1.15f,-.028f},{133.2f,1.469f,.23f},{136,1.713f,-.08f},{139.45f,1.446f,.097f},{143,1.953f,.132f},{147,2.45f,.013f}});
     V hot{0,m.fireY+11,0};
@@ -45,6 +46,8 @@ inline void camera(Stage&s) {
     s.aux[0]=hot;
     s.param[0]=h;
     s.param[1]=down;
+    s.cam.aperture=7.92f*wave(138.87f,140.56f,144.51f,145.53f,t);
+    s.ao=0;
 }
 inline V haze(V c,float dist,V pos,V d,float sun,float high,float fwd){
     float blue=1-expf(-dist*(.000181f-.000176f*high));
@@ -80,6 +83,10 @@ inline V material(const Stage&s,const Reserve&m,RTCRayHit& ray,V p,V d,float dis
         float edge=1.0f-abs(dot(n,d));
         float h=randf(id*47+inst*2134);
         float sunlit=blocked(m.world,p+sunlight*.008f,sunlight,4150.f)?.018f:1.f;
+        float fine=sm(1.15f,.048f,px);
+        float filter=sm(128.13f,129.367f,s.t);
+        float taper=1-.81f*filter*sm(.31f,1.422f,px);
+        sunlit=mix(.024f+.137f*sq(y),sunlit,taper);
         float shade=.137f+.863f*sm(.005f,.992f,y);
         float slope=dot(n,sunlight);
         float leaf=.19f+.81f*abs(slope);
@@ -94,7 +101,8 @@ inline V material(const Stage&s,const Reserve&m,RTCRayHit& ray,V p,V d,float dis
         V skylight=mix(V{.121f,.263f,.397f},V{.377f,.613f,.784f},y)*ambient;
         V warm=V{1.49f,.97f,.462f};
         float translucency=(.9f+.814f*fwd+.364f*edge)*(.378f+.6f*shade);
-        c=albedo*(skylight*(shade*.611f)+warm*(sunlit*leaf*translucency))*reflectance;
+        c=albedo*(skylight*(shade*(.611f+.42f*fine*filter))+warm*(sunlit*leaf*translucency))*reflectance;
+        c+=V{.32f,.171f,.072f}*(.147f*sq(y)*filter*sq(sat(dot(norm(p-transform.anchor),sunlight)+.32f))*reflectance);
         c+=V{.18f,.129f,.074f}*(sunlit*sq(edge)*fwd*shade*abs(tone)*.84f);
         c+=V{.0016f,.0029f,.0034f}*shade;
     }else {
@@ -155,7 +163,17 @@ inline V material(const Stage&s,const Reserve&m,RTCRayHit& ray,V p,V d,float dis
         c+=V{.009f,.021f,.027f}*(.231f+soft)*high;
         c=mix(c,V(c.lum()),.151f*high);
     }
+    float mood=sm(128.519f,130.417f,s.t);
+    c=mix(c,c*V{.862f,.957f,1.02f},mood);
     c=haze(c,dist,p,d,sun,high,fwd);
+    if(mood>0){
+        float far=sm(271,3551,dist);
+        V shadows=V{.0001f,.0047f,.0082f}*(1-sm(.01f,.117f,c.lum()));
+        V tint=mix(c,V(c.lum()),.118f);
+        tint+=shadows;
+        tint=tint*mix(V{1.019f,.97f,1.08f},V{.791f,.897f,1.24f},.77f*far);
+        c=mix(c,tint,mood);
+    }
     return c;
 }
 inline V trace(const Stage&s,const Reserve&m,V d,float& depth) {
@@ -189,5 +207,7 @@ inline void plate(Plate&p,const Stage&s){
         p.at(i,j)=c;
         p.z.at(i,j)=z*dot(d,s.cam.front);
     }
+    if(s.cam.aperture>0)p.lens(s);
+    hazePass(p,s);
 }
 }
