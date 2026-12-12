@@ -1,0 +1,94 @@
+"""Build stereo spaces and voice, then lay back print and undipped music-and-effects tracks."""
+from studio import *
+from read import script
+import sys
+import pyloudnorm as pyln
+session=Path('build/session')
+def follower(a,half=.064,look=.022,fast=False):
+    # Slope limiting at 1 kHz, with true peak detection in 1 ms buckets.
+    m=np.max(abs(a).reshape(N//48,-1),axis=1)
+    seq=ndimage.maximum_filter1d(m,1+round(look*2000),mode='constant')
+    z=ndimage.gaussian_filter1d(seq,half*1000)
+    if fast:z=np.maximum(z,seq)
+    return np.interp(np.arange(N)/48,np.arange(len(z)),z).astype('f')
+def read():
+    x=zeros(N)
+    times=[]
+    for j,(at,_,line) in enumerate(script()):
+        f=Path('art/voice')/f'{j:02}.flac'
+        y,sr=sf.read(f,dtype='f')
+        y=signal.resample_poly(y,2,1)
+        y=filt(y,85,'highpass')
+        # De-ess before the broadband compressor.
+        high=filt(y,6260,'highpass',2)
+        detector=np.sqrt(np.maximum(0,ndimage.uniform_filter1d(high*high,701)))
+        y-=high*(.44*np.clip((detector-.024)/.058,0,1))
+        y+=.112*filt(y,[150,416],'bandpass')
+        y+=.072*filt(y,[2110,4550],'bandpass')
+        weight=pyln.Meter(SR).integrated_loudness(y.astype('float64'))
+        y*=10**((-22.1-weight)/20)
+        y*=env(time(len(y)/SR),.009,.027)
+        start=round(at*SR)
+        x[start:start+len(y)]=y
+        times.append((start,len(y),line))
+    peak=follower(x,.027,.043)
+    x*=np.minimum(1,(.28/(peak+1e-5))**.63)*1.133
+    y=np.stack((x,x),axis=1)
+    y+=room(y,1.29,.016,5010,150)*.057
+    sf.write(session/'voice.wav',y,SR,subtype='FLOAT')
+    with open('exports/We-Gave-the-Sky-a-Mind.en.srt','w') as z:
+        def stamp(k):
+            n=round(k*1000/SR)
+            return f'00:{n//60000:02}:{n//1000%60:02},{n%1000:03}'
+        for j,(at,length,line) in enumerate(times):
+            end=min(at+length+.23*SR,(times[j+1][0] if j<len(times)-1 else N)-.14*SR)
+            if len(line)>45:
+                split=min([k for k,v in enumerate(line) if v==' '],key=lambda k:abs(k-len(line)/2)-(9 if line[k-1]==',' else 0))
+                line=line[:split]+'\n'+line[split+1:]
+            print(f'{j+1}\n{stamp(at)} --> {stamp(end)}\n{line}\n',file=z)
+    return y
+def load(name):
+    return sf.read(session/(name+'.wav'),dtype='f')[0]
+def music():
+    chamber=load('chamber')*1.26
+    piano=load('felt')*1.36
+    strings=load('strings')*.91
+    bell=load('glass')*.95
+    motor=load('motor')
+    res=room(chamber*.53+piano*.47+strings*.24+bell*.55+motor*.14,3.32,.024,7520,42)
+    tracks=chamber+piano+strings+bell+motor+load('body')*.88+res*.387
+    sf.write(session/'music.wav',tracks,SR,subtype='FLOAT')
+def layback():
+    m=load('music')
+    y=load('voice')
+    if (session/'fx.wav').is_file():
+        s=load('fx')
+    else:s=np.zeros_like(m)
+    u=np.arange(N,dtype='f')/SR
+    a=follower(y,.23,.154)
+    duck=np.clip((a-.009)/.21,0,1)[:,None]
+    print('Voice, music, sound    ',rms(y),rms(m),rms(s),flush=True)
+    for title,raw in [('mix',False),('instrumental',True)]:
+        a=m*.86+s*.85
+        if not raw:
+            a=(m*(1-.34*duck)+s*(1-.27*duck))*.79
+            a-=filt(a,[526,4750],'bandpass')*(.122*duck)
+            a+=y
+        a=filt(a,25,'highpass')
+        a*=env(u,.093,.67)[:,None]
+        meter=pyln.Meter(SR)
+        L=meter.integrated_loudness(a)
+        a*=10**((-14.7-L)/20)
+        limit=10**(-1.65/20)
+        m1=np.max(abs(a),axis=1)
+        pk=follower(m1,.045,.011,True)
+        pk=ndimage.gaussian_filter1d(pk[::48],3)
+        gain=np.minimum(1,limit/(pk+.00001))
+        a*=np.interp(u*1000,np.arange(len(pk)),gain).astype('f')[:,None]
+        a=np.clip(a,-limit,limit)
+        print(title,'level before',round(L,2),'rms',rms(a),'max',np.max(abs(a)),round(gain.min(),3),flush=True)
+        sf.write('build/'+title+'.wav',a,SR,subtype='PCM_24')
+if __name__=='__main__':
+    if 'voice' in sys.argv:read()
+    if 'music' in sys.argv:music()
+    if 'mix' in sys.argv:layback()

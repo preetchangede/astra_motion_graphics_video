@@ -1,0 +1,64 @@
+felt_C2|Keys/Upright Nr1/UR1_C2_pp_RR1.wav
+felt_C3|Keys/Upright Nr1/UR1_C3_pp_RR1.wav
+felt_C4|Keys/Upright Nr1/UR1_C4_pp_RR1.wav
+felt_C5|Keys/Upright Nr1/UR1_C5_pp_RR1.wav
+felt_C6|Keys/Upright Nr1/UR1_C6_pp_RR1.wav
+felt_G2|Keys/Upright Nr1/UR1_G2_pp_RR1.wav
+felt_G3|Keys/Upright Nr1/UR1_G3_pp_RR1.wav
+felt_G4|Keys/Upright Nr1/UR1_G4_pp_RR1.wav
+felt_G5|Keys/Upright Nr1/UR1_G5_pp_RR1.wav
+felt_G6|Keys/Upright Nr1/UR1_G6_pp_RR1.wav
+cello_A2|Strings/Cello Section/susvib/susvib_A2_v1_1.wav
+cello_B1|Strings/Cello Section/susvib/susvib_B1_v1_1.wav
+cello_C1|Strings/Cello Section/susvib/susvib_C1_v1_1.wav
+cello_C3|Strings/Cello Section/susvib/susvib_C3_v1_1.wav
+cello_D2|Strings/Cello Section/susvib/susvib_D2_v1_1.wav
+cello_E1|Strings/Cello Section/susvib/susvib_E1_v1_1.wav
+cello_E3|Strings/Cello Section/susvib/susvib_E3_v1_1.wav
+cello_F2|Strings/Cello Section/susvib/susvib_F2_v1_1.wav
+cello_G1|Strings/Cello Section/susvib/susvib_G1_v1_1.wav
+cello_G3|Strings/Cello Section/susvib/susvib_G3_v1_1.wav
+alto_A3|Strings/Viola Section/susvib/ViolaEns_susvib_A3_v1_1.wav
+alto_B2|Strings/Viola Section/susvib/ViolaEns_susvib_B2_v1_1.wav
+alto_C2|Strings/Viola Section/susvib/ViolaEns_susvib_C2_v1_1.wav
+alto_C4|Strings/Viola Section/susvib/ViolaEns_susvib_C4_v1_1.wav
+alto_D3|Strings/Viola Section/susvib/ViolaEns_susvib_D3_v1_1.wav
+alto_E4|Strings/Viola Section/susvib/ViolaEns_susvib_E4_v1_1.wav
+alto_F3|Strings/Viola Section/susvib/ViolaEns_susvib_F3_v1_1.wav
+alto_G2|Strings/Viola Section/susvib/ViolaEns_susvib_G2_v1_1.wav
+violin_A2|Strings/Violin Section/susVib/VlnEns_susVib_A2_v1.wav
+violin_A3|Strings/Violin Section/susVib/VlnEns_susVib_A3_v1.wav
+violin_B4|Strings/Violin Section/susVib/VlnEns_susVib_B4_v1.wav
+violin_C4|Strings/Violin Section/susVib/VlnEns_susVib_C4_v1.wav
+violin_D3|Strings/Violin Section/susVib/VlnEns_susVib_D3_v1.wav
+violin_D5|Strings/Violin Section/susVib/VlnEns_susVib_D5_v1.wav
+violin_E4|Strings/Violin Section/susVib/VlnEns_susVib_E4_v1.wav
+violin_Fs3|Strings/Violin Section/susVib/VlnEns_susVib_F#3_v1.wav
+violin_G4|Strings/Violin Section/susVib/VlnEns_susVib_G4_v1.wav
+harp_A2|Strings/Harp/KSHarp_A2_mf.wav
+harp_A4|Strings/Harp/KSHarp_A4_mf.wav
+harp_B3|Strings/Harp/KSHarp_B3_mf.wav
+harp_B5|Strings/Harp/KSHarp_B5_mf.wav
+harp_C3|Strings/Harp/KSHarp_C3_mf.wav
+harp_C5|Strings/Harp/KSHarp_C5_mf.wav
+harp_D4|Strings/Harp/KSHarp_D4_mf.wav
+harp_E3|Strings/Harp/KSHarp_E3_mf.wav
+harp_E5|Strings/Harp/KSHarp_E5_mf.wav
+harp_F4|Strings/Harp/KSHarp_F4_mf.wav
+harp_G3|Strings/Harp/KSHarp_G3_mf.wav
+harp_G5|Strings/Harp/KSHarp_G5_mf.wav
+horn_As1|Brass/F Horn/sus/MOHorn_sus_A#1_v1_1.wav
+horn_A2|Brass/F Horn/sus/MOHorn_sus_A2_v1_1.wav
+horn_C3|Brass/F Horn/sus/MOHorn_sus_C3_v1_1.wav
+horn_D2|Brass/F Horn/sus/MOHorn_sus_D2_v1_1.wav
+horn_F2|Brass/F Horn/sus/MOHorn_sus_F2_v1_1.wav
+horn_G1|Brass/F Horn/sus/MOHorn_sus_G1_v1_1.wav
+spic_A2|Strings/Cello Section/spic/spic_A2_v1_RR1.wav
+spic_B1|Strings/Cello Section/spic/spic_B1_v1_RR1.wav
+spic_C1|Strings/Cello Section/spic/spic_C1_v1_RR1.wav
+spic_C3|Strings/Cello Section/spic/spic_C3_v1_RR1.wav
+spic_D2|Strings/Cello Section/spic/spic_D2_v1_RR1.wav
+spic_E1|Strings/Cello Section/spic/spic_E1_v1_RR1.wav
+spic_E3|Strings/Cello Section/spic/spic_E3_v1_RR1.wav
+spic_F2|Strings/Cello Section/spic/spic_F2_v1_RR1.wav
+spic_G1|Strings/Cello Section/spic/spic_G1_v1_RR1.wav
