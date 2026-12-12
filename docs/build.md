@@ -80,11 +80,13 @@ After a change affecting every shot, run `python3 pipeline/render.py --force`. A
 | `make review` | Time-coded contact sheets and per-frame change measurements from the H.264 movie |
 | `make verify` | Full picture and audio decode of every delivered MP4 and MOV in `exports/` |
 
+Use the standard H.264 file for broad compatibility. Switch the sound in VLC under **Audio → Audio Track**. The ProRes file is a local editing master. You can rebuild it from the same frames without re-running the renderer.
+
 The public MP4 profiles use two passes and the same BT.709 conversion. The print is rendered to RGB24. The 10-bit encoders preserve additional precision in colour conversion. They cannot recover values lost to the 8-bit print. The 100 MiB check in the public encoder profiles is for single-file distribution in Git.
 
 Use `python3 pipeline/encode.py --mux-only share` after changing sound alone, if `build/picture-share.mp4` is still present. The verifier expects the matching PCM prints and English caption file. It checks the frame clock, every presentation timestamp, chapter positions, subtitle round-trip, stereo sample rates, duration, integrated loudness and audio offsets at 14 anchors.
 
-For an additional check on compression, run `python3 pipeline/fidelity.py exports/*.mp4` before removing the native frames. This decodes each movie against a fresh BT.709 conversion of its source. It writes per-frame structural similarity measurements and a chapter summary in `build/`. The metric can locate a shot worth inspecting. It cannot judge the composition or motion of that shot.
+For an additional check on compression, run `python3 pipeline/fidelity.py exports/We-Gave-the-Sky-a-Mind-*.mp4` before removing the native frames. This decodes each movie against a fresh BT.709 conversion of its source. It writes per-frame structural similarity measurements and a chapter summary in `build/`. The metric can locate a shot worth inspecting. It cannot judge the composition or motion of that shot.
 
 ## Voice
 

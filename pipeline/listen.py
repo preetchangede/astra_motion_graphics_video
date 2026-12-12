@@ -12,7 +12,7 @@ notes = [
     "The lights that belonged to a server now belong to a city. On the score track, the strings make room for a few widely spaced piano notes.",
     "The hinges answer each other across the stereo field. The first of the forty leaves opens where a filament crosses the Sun.",
     "As the light falls away, the music loses its upper partials. In this orbit, the battery would have to cover more than half an hour of darkness.",
-    "Follow the thin line at the edge of the diagram. It runs into the copper trace, where a simulation spreads the heat of eighty moving sources.",
+    "Follow the thin line at the edge of the diagram. It runs into the copper trace, where a simulation follows the heat spreading across eighty blocks of silicon.",
     "Try the effects track. The last flecks of dust leave the rotor at 01:05.125. The motor still turns. Even the reverberation is gone.",
     "A blue ring inside the bearing opens into a liquid inlet. Small resonances pan with the flow through the plate.",
     "The light leaving these panels would be invisible to us. The amber threads and suspended chord give it a shape and a sound.",
