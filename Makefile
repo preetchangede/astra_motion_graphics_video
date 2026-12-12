@@ -10,7 +10,8 @@ build/film: build/orbit.h src/film.cpp $(wildcard src/*.h)
 	mkdir -p build
 	$(CXX) $(FLAGS) -Ibuild/include src/film.cpp -o $@ -l:libembree4.so.4
 atlas: build/globe.bin
-build/globe.bin: pipeline/atlas.py $(wildcard art/earth/*)
+build/globe.bin: pipeline/atlas.py pipeline/maps.py $(wildcard art/earth/*)
+	$(PYTHON) pipeline/maps.py
 	$(PYTHON) $<
 build/type.bin: pipeline/type.py $(wildcard art/type/*.ttf)
 	$(PYTHON) $< > build/fonts.log
