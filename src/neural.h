@@ -1,5 +1,6 @@
 #pragma once
 #include "stage.h"
+#include "iris.h"
 namespace thought {
 constexpr int W=28,H=17,D=10,sub=10,count=W*H*D*sub;
 struct Learned {
@@ -33,6 +34,7 @@ struct Lens {
   float dist=23.55f+32.7f*unfold-5.14f*field;
   float height=24.78f+9.74f*unfold+3.71f*wind-2.97f*field-2.31f*radial-5.8f*iris;
   height-=7.26f*ez(50.88f,52.49f,t);
+  height+=2.89f*wave(49.17f,49.997f,50.38f,51.474f,t);
   height-=4.77f*wave(42.22f,42.95f,43.05f,44.16f,t);
   height-=9.36f*wave(44.19f,45.11f,45.24f,46.25f,t);
   height-=3.85f*wave(46.36f,47.46f,47.72f,48.92f,t);
@@ -373,4 +375,9 @@ void Plate::neurons(const Stage&s){
  if(s.t<51.17f)m.silks();
  m.linework();
  m.synapse();
+ if(s.t>49.205f){
+  ocular::Iris iris(s.t);
+  iris.render(*this,m.lens.cam,s);
+  iris.fibers(*this,m.lens.cam);
+ }
 }
