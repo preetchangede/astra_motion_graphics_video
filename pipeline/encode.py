@@ -65,7 +65,7 @@ def encode(profile, output):
             "-preset",
             "slow",
             "-b:v",
-            "6750k",
+            "7750k",
             "-profile:v",
             "high",
             "-level:v",
@@ -77,7 +77,9 @@ def encode(profile, output):
             "-threads",
             "5",
             "-x264-params",
-            "ref=4:keyint=90:min-keyint=15:aq-mode=3:aq-strength=0.68:qcomp=0.69:deblock=-1,-1:rc-lookahead=65",
+            "ref=4:keyint=90:min-keyint=15:aq-mode=3:aq-strength=0.63:qcomp=0.71:"
+            "deblock=-1,-1:rc-lookahead=65:subme=9:me=umh:"
+            "zones=1146,1192,b=1.43/1258,1276,b=1.23/1488,1579,b=1.15",
         ],
         "proof": [
             "-vf",
@@ -120,7 +122,11 @@ def encode(profile, output):
         if profile == "share":
             opts += ["-pass", str(number), "-passlogfile", "build/avc"]
         if profile == "master":
-            params = f"pass={number}:stats=build/hevc.log:pools=4:frame-threads=2:log-level=warning:keyint=60:min-keyint=15:aq-mode=3:aq-strength=0.79:psy-rd=1.87:psy-rdoq=1.51:deblock=-1,-1"
+            params = (
+                f"pass={number}:stats=build/hevc.log:pools=4:frame-threads=2:log-level=warning:"
+                "keyint=72:min-keyint=15:aq-mode=3:aq-strength=0.76:qcomp=0.71:"
+                "psy-rd=1.9:psy-rdoq=1.51:deblock=-1,-1"
+            )
             opts += ["-x265-params", params]
         opts += ["-f", "null", "-"] if number == 1 else [str(part)]
         print(" ".join(opts), flush=True)

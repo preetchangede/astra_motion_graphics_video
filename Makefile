@@ -28,6 +28,9 @@ render: prepare
 	$(PYTHON) pipeline/render.py
 
 music: build/score.wav
+	mkdir -p exports
+	cp build/score.wav exports/We-Taught-Rocks-to-Think-Score.wav
+
 build/score.wav: $(wildcard sound/*.py) art/light.csv
 	mkdir -p build
 	$(PYTHON) sound/score.py
@@ -40,8 +43,9 @@ encode: music
 prores: music
 	$(PYTHON) pipeline/encode.py prores
 
-gallery:
+gallery: music
 	$(PYTHON) pipeline/gallery.py
+	$(PYTHON) pipeline/diagram.py
 
 review:
 	$(PYTHON) pipeline/review.py
