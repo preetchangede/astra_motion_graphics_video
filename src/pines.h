@@ -213,6 +213,9 @@ struct Reserve {
                 if(height<2)continue;
                 int level=r<164?3:r<408?2:r<926?1:0;
                 int kind=5*level+min(4,int(5*rng.f()));
+                // Younger growth at the near edge of a small forest clearing.
+                float clearing=sm(64,14,r)*sm(-11,8,z)*sm(34.f,11.f,abs(x-.395f*z));
+                height*=1-.603f*clearing;
                 Rot rot=ry(rng.f()*tau)*rz(rng.z()*.053f);
                 float wide=rng.range(.77f,1.193f)*height;
                 fir[kind].all.push_back({rot.x*wide,rot.y*height,rot.z*wide,{x,hei-.69f,z}});

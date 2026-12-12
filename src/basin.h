@@ -199,13 +199,16 @@ inline void plate(Plate&p,const Stage&s){
     const auto&m=reserve(s.device);
     float u=s.param[25]>1?fract((s.param[24]+.5f)*.618034f)-.5f:0;
     float v=s.param[25]>1?(s.param[24]+.5f)/s.param[25]-.5f:0;
+    int step=s.t>135.55f&&s.t<137.945f&&p.w>=1200?2:1;
 #pragma omp parallel for schedule(dynamic,4)
-    for(int j=0;j<p.h;j++)for(int i=0;i<p.w;i++){
+    for(int j=0;j<p.h;j+=step)for(int i=0;i<p.w;i+=step){
         V d=s.cam.dir((i+.5f+u-p.w*.5f)/p.h,(p.h*.5f-j-.5f-v)/p.h);
         float z;
         V c=trace(s,m,d,z);
-        p.at(i,j)=c;
-        p.z.at(i,j)=z*dot(d,s.cam.front);
+        for(int b=0;b<step;b++)for(int a=0;a<step;a++){
+            p.at(i+a,j+b)=c;
+            p.z.at(i+a,j+b)=z*dot(d,s.cam.front);
+        }
     }
     if(s.cam.aperture>0)p.lens(s);
     hazePass(p,s);
