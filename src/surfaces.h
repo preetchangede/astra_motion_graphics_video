@@ -123,6 +123,13 @@ void surface(const Stage&s,Mat&m,V p,V uv,V n,V d,V&emit,V&normal){
 void Stage::material(Mat &m,V p,V uv,V n,V d,V&emit,V&normal)const{
  if(m.kind==Liquid||m.kind==Boule||m.kind==Cut||m.kind==Wafer)
   coatings::surface(*this,m,p,uv,n,d,emit,normal);
+ if(m.kind==Die&&m.a==1){
+  float pixels=h*cam.focal/(p-cam.eye).len();
+  emit=siliconprint::mask(*this,uv,pixels);
+  float face=sm(31.05f,31.78f,t);
+  m.albedo*=face;
+  emit*=1.001f-.07f*face;
+ }
  if(chapter==3&&(m.kind==Metal||m.kind==Black)){
   // Brush marks are much longer along a machined edge than across it.
   float a=dot(uv,V{1,.58f,.014f}),b=dot(uv,V{.0011f,.73f,1});

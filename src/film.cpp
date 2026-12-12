@@ -3,6 +3,7 @@
 #include "mineral.h"
 #include "silicon.h"
 #include "fab.h"
+#include "logic.h"
 #include "compute.h"
 #include "neural.h"
 #include "surfaces.h"
@@ -34,6 +35,7 @@ void Plate::overlay(const Stage& s){
    disk(p,size*f,c);if(i%17==0)disk(p,size*f*4,c*.062f);
   }
  }
+ siliconprint::reprint(*this,s);
  if(s.chapter>=4)neurons(s);
 }
 static const V jitter[]={{-.22f,.18f,0},{.22f,-.18f,0},{-.36f,-.31f,0},{.36f,.31f,0},{.04f,-.42f,0},{-.04f,.42f,0},{.455f,-.035f,0},{-.455f,.035f,0}};

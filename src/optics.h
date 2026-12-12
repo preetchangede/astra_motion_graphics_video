@@ -8,6 +8,7 @@ inline float rectLight(float x,float y,float a,float b,float soft){
 V Stage::environment(V p,V dir,float rough)const{
  V d=light.turn*dir;
  V q=light.turn*p;
+ if(chapter==3&&t>29.49f)q=mix(q,V{3.1f,1.94f,2.3f},sm(29.49f,30.22f,t));
  float sc=.014f+rough*rough*.93f;
  V c=light.ambient;
  float x=d.x+.094f*q.x,z=d.z+.094f*q.z,y=d.y+.094f*q.y;
@@ -101,6 +102,7 @@ V Stage::trace(V o,V d,float& depth,int bounce)const{
  if(!bounce&&light.haze>0){
   float a=light.haze*depth; color=mix(color,light.fogColor,1-g(a));
  }
+ if(m.kind==Die&&m.a==1)color=emit+(color-emit)*(.34f*sm(31.1f,31.82f,t));
  return positive(color);
 }
 
