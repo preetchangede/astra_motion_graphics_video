@@ -8,7 +8,7 @@ const tracks = [film, ...[
   'We-Gave-the-Sky-a-Mind-Effects.flac'
 ].map((name, i) => {
   const a = new Audio();
-  a.preload = 'auto';
+  a.preload = 'metadata';
   a.muted = true;
   a.onerror = () => {
     mixes[i+1].disabled = true;
@@ -17,7 +17,7 @@ const tracks = [film, ...[
   a.src = name;
   return a;
 })];
-let selected = 0, showBoards = false, showText = false;
+let selected = 0, showBoards = false, showText = false, mixing = false;
 let lastCue = -1, lastChapter = -1, seeking = false, resume = false;
 const clock = s => [Math.floor(s/60),Math.floor(s%60)].map(n => String(n).padStart(2,'0')).join(':');
 const press = (element, active) => element.setAttribute('aria-pressed', String(active));
@@ -31,11 +31,15 @@ chapters.forEach(([at,title],i) => {
   document.querySelector('.marks').append(tick);
 });
 
+let barWidth = $('scrub').clientWidth, second = -1;
 function display(t = film.currentTime) {
-  $('needle').style.left = t/156*100 + '%';
-  if (!seeking) $('seek').value = t;
-  $('clock').textContent = clock(t);
-  $('seek').setAttribute('aria-valuetext', clock(t));
+  $('needle').style.transform = 'translate3d(' + barWidth*t/156 + 'px,0,0)';
+  if (!seeking && (film.paused || second !== Math.floor(t))) $('seek').value = t;
+  if (second !== Math.floor(t)) {
+    second = Math.floor(t);
+    $('clock').textContent = clock(t);
+    $('seek').setAttribute('aria-valuetext', clock(t));
+  }
   const chapter = chapters.reduce((j, [at], i) => t >= at ? i : j, 0);
   if (lastChapter !== chapter) {
     lastChapter = chapter;
@@ -60,7 +64,8 @@ function display(t = film.currentTime) {
 
 // The native film is the clock. The optional audio and drawing never advance it.
 function sync(hard=false) {
-  const sources = tracks.slice(1);
+  if (!mixing && !showBoards) return;
+  const sources = mixing ? tracks.slice(1) : [];
   if (showBoards) sources.push(sketch);
   for (const item of sources) {
     if (item.error || item.readyState === 0) continue;
@@ -68,7 +73,7 @@ function sync(hard=false) {
     if (hard || (!item.seeking && Math.abs(difference)>0.18)) {
       item.playbackRate = 1;
       item.currentTime = Math.min(film.currentTime, item.duration || 156);
-    } else if (item !== sketch) {
+    } else if (item !== sketch || Math.abs(difference) > .045 || item.playbackRate !== 1) {
       const correction = Math.abs(difference)>0.012 ? Math.min(.035,Math.max(-.035, difference*1.7)) : 0;
       if (Math.abs(item.playbackRate - (1-correction)) > .003) item.playbackRate = 1-correction;
     }
@@ -92,14 +97,15 @@ function follow(i) {
 }
 function startExtras() {
   if (film.paused || film.ended || film.seeking || seeking) return;
-  // Keep all three alternate mixes running quietly under the picture.
+  playBoards();
+  if (!mixing) return;
+  // After the first switch, keep all three mixes running quietly under the picture.
   // A change of track then needs no new seek or decoder startup.
   for (const item of tracks.slice(1)) {
     if (item.paused && item.readyState && Math.abs(item.currentTime-film.currentTime)>.015)
       item.currentTime = film.currentTime;
   }
   for (let i=1; i<tracks.length; i++) follow(i);
-  playBoards();
 }
 function choose(i) {
   if (mixes[i].disabled || selected === i) return;
@@ -107,7 +113,11 @@ function choose(i) {
   selected = i;
   mixes.forEach((b,j) => press(b,j === i));
   tracks[i].muted = false;
-  if (i) follow(i);
+  if (i && !mixing) {
+    mixing = true;
+    sync(true);
+    startExtras();
+  } else if (i) follow(i);
 }
 function boards() {
   if ($('board').disabled) return;
@@ -202,12 +212,20 @@ window.addEventListener('keydown',e=>{
   e.preventDefault();
 });
 let checked = -1000;
-function paint(now) {
+function paint(now, frame) {
   if (!seeking && !film.paused) {
-    display();
+    display(frame ? frame.mediaTime : film.currentTime);
     if (now-checked>150 && !film.seeking && film.readyState >= 3) {sync(); checked=now;}
   }
-  requestAnimationFrame(paint);
+  next();
 }
+function next() {
+  if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(paint);
+  else requestAnimationFrame(paint);
+}
+window.addEventListener('resize',()=>{
+  barWidth = $('scrub').clientWidth;
+  display();
+});
 display();
-requestAnimationFrame(paint);
+next();
