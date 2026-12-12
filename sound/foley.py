@@ -376,6 +376,280 @@ def shell():
         latch(103.509+.456*u,2479+292*j,.052,.021,.639*np.cos(j*2.4),.41)
     grit(103.58,.72,.023,83,414,0,.415,.293)
 
+
+def short_grain(at, length, hz, gain, pan, bus='current', drift=.13, edge=.08):
+    # Inharmonic sidebands make the foreground grains quite distinct from
+    # the tuned keys behind them. All delays stay on the audio sample grid.
+    t=time(length); z=t/length
+    f=hz*(1+drift*(z-.5))
+    w=phase(f)
+    k=(np.sin(w+edge*np.sin(w*1.476))+.15*np.sin(1.681*w))
+    k+=noise(len(k))*.165
+    r.add(bus,at,k*env(t,.33*length,.67*length),gain,pan)
+
+def optic():
+    # Thirteen leaves. Model the teeth scraping a guide and the double stop.
+    shaft(104.039,1.268,18.49,22.38,.031,.05,13,.283,.262)
+    for j in range(13):
+        q=j/12
+        at=104.231+.936*(.812*q+.188*(.5-.5*np.cos(pi*q)))
+        p=.39*np.cos(tau*q)
+        latch(at,911+1348*q,.044,.043,p,.456)
+        latch(at+.0178,2381-306*q,.026,.017,-p,.60)
+        short_grain(at+.002,.08,611+19*j,.009,p,'objects',-.116,.342)
+    spring(104.086,1.153,148,.031,-.211)
+    grit(104.336,.942,.014,330,3783,.01,.331,.242,bus='objects')
+    metal(105.227,297,.112,-.07,.736)
+    latch(105.263,861,.087,.097,.115,.63)
+    # A contact on the truss, slowed until only its modes remain.
+    for i,n in enumerate((35,42,54,57,61)):
+        u=time(3.921)
+        pl=.441*np.cos(i*1.764)
+        p=phase(pitch(n)*(1+.0021*smooth_ctrl(u,.581)))
+        y=np.sin(p+.18*np.sin(2.13*p))+.41*np.sin(p*2.0021)+.23*np.sin(p*5.006)
+        y*=env(u,.69,2.792)*(.769+.197*np.cos(tau*.813*u+i))
+        r.add('current',104.342+i*.042,y,.0131/(i+1)**.426,pl)
+    # Two caustics travel across the foil. The second opens into harmonics
+    # of a D major ninth just after the question.
+    for t0,d,a,pan in [(106.5625,.534,.62,.387),(111.04167,1.779,1.,.535)]:
+        angle=rand.uniform(.7,2.2)
+        for j,n in enumerate([73,76,81,85,88,92]):
+            f=pitch(n)
+            pan0=pan+.051*j
+            u=time(d*rand.uniform(.83,1.121))
+            ph=phase(f*(1+(.0108-.019*u/d)*smooth_ctrl(u,.37)))
+            y=np.sin(ph+.112*np.cos(4.982*ph))+.221*np.sin(2.001*ph)
+            y*=env(u,d*.34,d*.63)*(.83+.17*np.cos(16*u+angle*j))
+            r.add('current',t0-d*.33+.021*(j-2),y,.011*a*(.84**j),pan0-u*.341/d)
+        for j in range(56):
+            span=rand.uniform(-1,1)
+            short_grain(t0+span*d*.346,rand.uniform(.011,.093),rand.uniform(1870,6631),
+                        a*(1-.812*abs(span))*.006,pan-.33*span,'air')
+    # Aperture closes down as the measurement trace is drawn in both directions.
+    for i in range(32):
+        q=i/32
+        t0=114.61+.826*q**.652
+        for j in (-1,1):
+            short_grain(t0,.062,rand.uniform(330,5911)*(1-.57*q),.009*(1-q**.5*.4),
+                        j*.83*q,'current',-.27)
+    brush(114.443,.872,220,2.45,.022,-.143,False,-1)
+    grit(114.519,1.102,.014,58,457,.01,.45,.612)
+    # Sender and receiver have different cavities. Travel across stereo is
+    # stretched to the optical diagram, as is the light pulse in the picture.
+    for at,p,hz,gain in [(115.336,.24,3451,.067),(116.53,-.26,2547,.071),
+                         (116.948,-.33,1109,.095),(118.111,.23,1479,.107)]:
+        latch(at,hz,gain,.106,p,.479)
+        charged_drop(at+.027,p,hz/2,.036,.289,.033)
+        latch(at+.082,hz*1.79,gain*.571,.081,p*.83,.361)
+    for j in range(49):
+        f=(j/48)
+        q=f**.857
+        short_grain(116.941+1.135*q,.069,554.365*(1,2,2.668,3,3.364,4)[rand.integers(6)],.010,
+                    -.421+.803*f,'current',.02,.401)
+    brush(118.103,.58,369.994,1.97,.026,.24)
+    shaft(118.728,2.224,41.59,17.52,.026,-.372,5,.18,.562)
+    spring(119.157,1.487,187,.029,-.242)
+    latch(118.992,370,.16,.147,-.237,.77)
+    latch(119.042,979,.071,.211,-.192,.64)
+    grit(119.126,1.443,.0034,673,5411,-.032,.74,.39)
+    # The departure of a tightly focused pulse. One small electric discharge,
+    # then a magnetic field spiralling around the carrier.
+    u=time(.991)
+    ph=phase(987.767*(1+.023*np.cos(tau*u*3.61)))
+    k=np.sin(ph+.57*np.sin(3*ph+.369*np.sin(ph)))+.086*np.sin(ph*6)
+    k*=env(u,.72,.149)*np.clip(.48+.4*np.sin(ph*.051),0,1)
+    r.add('current',120.13,k,.03,-.247)
+    latch(120.939,3557,.149,.176,-.237,.791)
+    grit(120.931,.309,.031,117,2274,.14,.006,.241)
+    t=time(1.273)
+    x=phase(246.942*(1+.167*np.exp(-t*44)))
+    v=np.sin(x+.316*np.sin(5.005*x))+.22*np.sin(x*2.992)
+    v*=env(t,.005,1.181)*(.83+.14*np.sin(x*.24))
+    r.add('current',120.944,v,.053,-.41+1.13*np.minimum(1,t/.661))
+    for j in range(192):
+        q=rand.random()
+        at=121.024+1.391*q*q
+        short_grain(at,rand.uniform(.014,.141),rand.uniform(1431,8407),(.021-.013*q),
+                    -.452+.882*q,'current',rand.uniform(-.086,.056),.197)
+
+def cartography():
+    # Read nine parallel traverses from the actual elevation grid and use
+    # the resulting envelopes twice, once as tone and again as turbulent air.
+    data=np.memmap('build/valley.bin',dtype='<f4',mode='r',shape=(4,1153,1153,4))
+    t=time(5.26)
+    pos=t/t[-1]
+    for j,n in enumerate([45,52,61,66,68,73,76,80,85]):
+        y=np.array(data[0,432+31*j,309:844,0],dtype=float)
+        k=np.clip((y+20)/np.percentile(y,99),0,1)
+        m=np.interp(pos,np.linspace(0,1,len(y)),k).astype('f')
+        e=env(t,1.711,1.58)
+        f=pitch(n)
+        p=phase(f*(1+.0216*(m-.414)))
+        z=np.sin(p+.27*np.sin(p*3.026))+.247*np.sin(p*1.993)
+        z*=e*(.19+.81*m)
+        pan=.173*(j-4)+.062*np.cos(2.3*t)
+        at=121.898+.063*j
+        r.add('current',at,z,.0161,pan)
+        x=filt(noise(len(t)),[f*.71,f*2.441],'bandpass',2)
+        x*=e*(.299+.701*m)/(rms(x)+1e-6)
+        r.add('air',at+2.291,x,.00462,pan)
+        for q in np.nonzero(np.diff(k)>.072)[0][::2]:
+            short_grain(124.067+2.098*q/len(k)+.001*j,.052,f*(2+.008*q),.011,pan[q],'current',.05,.12)
+    # Tape-like particles draw the lines of the map. The left side comes in last.
+    for j in range(183):
+        q=rand.random()
+        t=124.23+1.612*q
+        p=1.71*q-.821
+        latch(t,rand.uniform(1830,7000),.017+rand.random()*.011,.012,p,.427)
+    latch(125.358,1272,.142,.093,.052,.657)
+    brush(125.209,.766,184.997,3.19,.022,-.197)
+    charged_drop(126.783,-.503,659.255,.032,.223,.006)
+    latch(126.814,2493,.049,.034,-.396,.487)
+
+
+def breeze(at,d,bands,gain,att,rel,pan=.59):
+    # Three scales of pressure change and the much faster tremor at the
+    # tips of the needles. Both channels share the same large gusts.
+    t=time(d)
+    weather=np.clip(.78+smooth_ctrl(t,1.125)*.241,.26,1.26)
+    k=env(t,att,rel)
+    for side in (-1,1):
+        x=zeros(len(t))
+        for i,(a,b,w) in enumerate(bands):
+            wind=filt(noise(len(t)),[a,b],'bandpass',3)
+            gain1=np.clip(1+.262*smooth_ctrl(t,.65/(i+1))+.106*smooth_ctrl(t,.023),.137,1.627)
+            x+=w*wind*gain1/rms(wind)
+        r.add('air',at,x*k*weather,gain,pan*side+.048*np.sin(3.447*t+side))
+
+def thrush(at,shape,d,level,pan,trill=.0):
+    # Coupled whistles, with two short reflections coming back off the ridge.
+    t=time(d)
+    u=t/d
+    f=np.interp(u,np.linspace(0,1,len(shape)),shape).astype('f')
+    f=ndimage.gaussian_filter1d(f,26)
+    f*=1+np.sin(tau*(t*26+3.2*t*t))*(.0039+trill*u)+.005*smooth_ctrl(t,.025)
+    ph=phase(f)
+    v=phase(f*(1.996+.0032*np.sin(49*t)))
+    x=np.sin(ph+.069*np.sin(v))+.066*np.sin(v)+.028*np.sin(3*ph)
+    x+=.028*filt(noise(len(t)),[2209,5271],'bandpass')
+    x*=env(t,.017,.042)*(.71+.26*np.sin(4*u+.518))*(.89+.106*np.sin(t*69))
+    r.add('field',at,x,level,pan)
+    r.add('field',at+.049,filt(x,3600),level*.24,pan*.413)
+    r.add('field',at+.18,filt(x,3300),level*.13,-pan*.841)
+    r.add('field',at+.301,filt(x,2391),level*.105,-pan)
+
+def tinder(at,d,level,pan):
+    # One release of trapped gas, with a woody mode and a brittle top.
+    u=time(d)
+    f=rand.uniform(390,1573)
+    ph=phase(f*(1+.096*np.exp(-200*u)))
+    x=filt(noise(len(u)),[1637,15270],'bandpass')*np.exp(-177*u)
+    x+=.431*filt(noise(len(u)),[178,2806],'bandpass')*np.exp(-34*u)
+    x+=np.sin(ph)*np.exp(-259*u)*rand.uniform(.13,.68)
+    x+=.141*np.sin(.51*ph)*np.exp(-105*u)
+    x*=env(u,.0004,.011)
+    r.add('field',at,normalize(x),level,pan)
+
+def wood():
+    breeze(126.041,9.064,[(47,161,.43),(250,448,.51),(482,1741,.331),(1487,4811,.226)],.0191,3.29,1.38)
+    breeze(128.674,3.715,[(527,991,.23),(621,2813,.69),(2122,7730,.62)],.007,1.34,1.891,.416)
+    breeze(131.37,3.694,[(818,1397,.264),(2701,7731,.426),(7333,9771,.472)],.007,.827,.994,.77)
+    # Answers on opposite sides of the valley, in the spaces between lines.
+    thrush(129.491,[1720,2210,2455,2316,2291],.146,.011,-.583)
+    thrush(129.664,[2594,2610,2664,2590,2437,2191],.239,.014,-.536,.012)
+    thrush(129.944,[2231,2180,1984,2070,1584],.169,.012,-.462,.016)
+    thrush(131.759,[2316,2663,2497,2611,2182],.183,.005,.62)
+    thrush(132.143,[1953,2118,2373,2193,1854,1745],.187,.006,.67,.022)
+    thrush(132.715,[1782,2107,2214,2241,2193,2122],.238,.015,-.39)
+    for j in range(4):
+        f=rand.uniform(2176,2393)
+        thrush(133.006+j*.079,[f,f*1.14,f*1.16,f],.072,.011-.001*j,-.351,.014)
+    thrush(133.436,[2583,2601,2392,2291,2136,1868,1771],.293,.016,-.223,.018)
+    # Thermal acquisition dissolves the high air along a diagonal.
+    for j in range(249):
+        u=rand.random()
+        hz=rand.uniform(3891,8944)*(1-.876*u)
+        at=134.144+u*1.274
+        short_grain(at,rand.uniform(.008,.081),hz,.009*(1-.43*u),1.676*u-.851,'current',-.06,.68)
+        if j%7==0:latch(at+.031,hz*.67,.034,.018,1.68*u-.84,.53)
+    brush(134.277,1.276,246.94,2.47,.014,.03,True,.572)
+    for j in range(2):
+        at=(135.625,137.0833)[j]
+        latch(at,4752,.094-j*.028,.067,.03,.41)
+        latch(at+.016,1744,.061-j*.02,.076,-.11,.63)
+        charged_drop(at,.0,1108.73 if not j else 987.767,.053-j*.015,.318,.014)
+        grit(at,.164,.014,871,7523,.017,.006,.12)
+    for j in range(4):
+        latch(135.726+j*.146,3072-470*j,.056-j*.007,.057,(-1)**j*(.21-.033*j),.53)
+    # The ring opens and the first bright partial turns into a cinder.
+    for j in range(52):
+        u=rand.random()
+        p=(-1)**j*(.11+.721*u)
+        short_grain(137.967+u*.91,.093,rand.uniform(1100,4920),.006,p,'air',.04,.18)
+    breeze(138.048,7.07,[(82,337,.62),(431,911,.32),(992,3764,.43),(4000,7400,.231)],.0131,.89,1.618)
+    breeze(139.683,4.57,[(411,1777,.844),(1706,4751,.293),(4976,10912,.21)],.0091,1.654,1.248,.717)
+    for i in range(2):
+        u=time(6.517)
+        e=env(u,1.614,1.151)*(.619+.39*np.sin(u*.61))
+        flick=np.clip(.769+.23*smooth_ctrl(u,.14)+.12*smooth_ctrl(u,.018),.091,1.2)
+        low=filt(noise(len(u)),[98,309],'bandpass',3)
+        high=filt(noise(len(u)),[2131,7340],'bandpass')
+        tick=filt(noise(len(u)),[689,1737],'bandpass',3)
+        y=low/rms(low)+.277*high/rms(high)*flick**2+.517*tick/rms(tick)
+        r.add('field',138.001+i*.072,y*flick*e,.017,-.21+i*.559)
+    for i in range(521):
+        u=rand.random()
+        at=138.23+u*6.11
+        mag=.004+.091*(rand.random()**7)
+        weight=(.21+.79*np.sin(pi*u))*(1-u**9)
+        tinder(at,rand.uniform(.015,.102),weight*mag,.19*u+rand.uniform(-.21,.39))
+    for t0 in [138.593,139.125,139.384,140.366,140.818,141.213,142.365,143.683]:
+        pan=rand.uniform(-.14,.372)
+        tinder(t0,.137,rand.uniform(.083,.143),pan)
+        for i in range(9):
+            u=rand.random()**1.72
+            tinder(t0+.013+u*.149,.036,.061*(1-.72*u),pan+rand.uniform(-.091,.09))
+
+def message():
+    # Snaps in the wood narrow in pitch and stereo width as the image becomes an address.
+    for j in range(447):
+        u=rand.random()
+        at=143.628+1.725*(1-(1-u)**1.25)
+        a=.113+.887*(1-u)
+        f=rand.uniform(916,8471)*a+pitch(78)*u
+        pan=rand.uniform(-.881,.881)*(1-u)
+        short_grain(at,rand.uniform(.009,.089),f,.0064+.003*a,pan,'current',-.12*a,.34*a)
+    for j,n in enumerate([54,57,61,64,69,73]):
+        u=time(1.582)
+        q=(u/u[-1])**1.46
+        ph=phase(pitch(n)*(1+.128*(1-q)))
+        y=np.sin(ph+(.701-.621*q)*np.sin(2.13*ph))+.246*np.sin(ph*1.501)
+        r.add('current',143.698+.016*j,y*env(u,.63,.49),.0095,(-1)**j*(.81*(1-q)))
+    grit(143.893,1.539,.017,87,914,.046,.336,.326)
+    latch(145.366,1261,.121,.109,0,.712)
+    latch(145.411,3417,.051,.061,.07,.433)
+    charged_drop(145.371,0,739.99,.046,.28,.015)
+    for j in range(12):
+        latch(145.392+j*.019,3128+j*123,.032-j*.0014,.016,-.21+.036*j,.37)
+    # The keystrokes are softer and closer than those in the opening room.
+    for i,on in enumerate((23,26,28,30,32,35,41,45,48,50,52,56,60)):
+        at=148.32+on/24
+        pan=-.212+i*.036
+        latch(at,rand.uniform(833,1922),rand.uniform(.071,.116),rand.uniform(.024,.043),pan,.438)
+        if i in (0,2,5,8,12):
+            latch(at+.019,rand.uniform(393,612),.062,.047,pan*.71,.34)
+            latch(at+.059,rand.uniform(797,1411),.028,.034,pan*.76,.32)
+    for at in (148.034,148.433,149.046,151.334):
+        latch(at,2947,.043,.028,0,.46)
+    # In the last chord the bearings of the original fan reappear as a low fifth.
+    for i in (0,1):
+        t=time(3.79)
+        ph=phase(pitch((30,37)[i])*(1+.063*np.exp(-t*2.936)))
+        x=np.sin(ph)+.431*np.sin(2*ph)+.093*np.sin(ph*7+.171*np.cos(ph))
+        r.add('air',151.58+.027*i,x*env(t,.323,2.442),.028,-.28+.56*i)
+    impulse(r,'objects',151.661,30,.153,.896,.0)
+
+
 def mixer():
     for bus in ('objects','current','air','field'):
         r.lines[bus]=filt(r.lines[bus],30,'highpass')
@@ -383,4 +657,4 @@ def mixer():
     reverb=room(o*.72+a*.42+w*.16+f*.095,2.32,.019,6730,415)
     r.lines['fx']=1.167*o+a+w+f+.264*reverb
 if __name__=='__main__':
-    contact();sunlight();solar();rotor();exchange();shell();mixer();r.save()
+    contact();sunlight();solar();rotor();exchange();shell();optic();cartography();wood();message();mixer();r.save()

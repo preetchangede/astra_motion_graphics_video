@@ -2,9 +2,7 @@
 from pathlib import Path
 import os,sys
 import numpy as np
-import onnxruntime as ort
 import soundfile as sf
-from kokoro_onnx import Kokoro
 def script():
     rows=[]
     for l in Path("sound/lines.txt").read_text().splitlines():
@@ -13,6 +11,8 @@ def script():
             rows.append((float(t),float(v),s))
     return rows
 def record():
+    import onnxruntime as ort
+    from kokoro_onnx import Kokoro
     opts=ort.SessionOptions()
     opts.intra_op_num_threads=3
     opts.inter_op_num_threads=1
