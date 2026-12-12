@@ -8,6 +8,8 @@ void Stage::thermal(){if(t<60)furnace::trace(*this);else if(t<70)rotor::build(*t
 #include "bus.h"
 #include "upset.h"
 void Stage::assembly(){if(t<98.625f)bus::surface(*this);else upset::stage(*this);}
-void Stage::network(){firefly::hero(*this);}
+#include "relay.h"
+#include "eye.h"
+void Stage::network(){if(t<114.5f)firefly::hero(*this);else if(t<119)relay::map(*this);else surveyor::set(*this);}
 void Stage::forest(){}
-inline void sceneEffects(Plate&p,const Stage&s){if(s.t>=25 && s.t<772.f/24)helium::emulsion(p,s);else if(s.t>=40.5f&&s.t<52)engraved::annotate(p,s);else if(s.t>=52&&s.t<60)furnace::display(p,s); if(s.t>57.45f&&s.t<70)rotor::whirl(p,s);if(s.t>=70&&s.t<89)radiant::paint(p,s);if(s.t>=89&&s.t<98.625f)bus::curtain(p,s);if(s.t>=98.625f&&s.t<104)upset::draw(p,s);if(s.t>=104&&s.t<114.5f)firefly::gleam(p,s);}
+inline void sceneEffects(Plate&p,const Stage&s){if(s.t>=25 && s.t<772.f/24)helium::emulsion(p,s);else if(s.t>=40.5f&&s.t<52)engraved::annotate(p,s);else if(s.t>=52&&s.t<60)furnace::display(p,s); if(s.t>57.45f&&s.t<70)rotor::whirl(p,s);if(s.t>=70&&s.t<89)radiant::paint(p,s);if(s.t>=89&&s.t<98.625f)bus::curtain(p,s);if(s.t>=98.625f&&s.t<104)upset::draw(p,s);if(s.t>=104&&s.t<114.5f)firefly::gleam(p,s);if(s.t>=114.5f&&s.t<119)relay::paths(p,s);if(s.t>=119&&s.t<124)surveyor::transmission(p,s);}
