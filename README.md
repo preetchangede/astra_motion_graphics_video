@@ -1,0 +1,49 @@
+# WE GAVE THE SKY A MIND.
+
+> The first time I said hello to the world, I’d never seen it.
+
+![Firefly above the night side of Earth, catching the Sun on one wing](docs/stills/firefly.jpg)
+
+**A short film about building a data centre in orbit.** A machine that lives in a windowless room asks for a view. It imagines the wings it would need to gather sunlight, how it might cool itself in a vacuum and the first thing it could do for the people down below.
+
+**02:36** &nbsp; / &nbsp; **1920 × 1080** &nbsp; / &nbsp; **24 fps** &nbsp; / &nbsp; **48 kHz stereo**
+
+[Storyboards](docs/board.md) &nbsp; · &nbsp; [The engineering](docs/engineering.md) &nbsp; · &nbsp; [Production notes](docs/production.md) &nbsp; · &nbsp; [Build guide](docs/build.md) &nbsp; · &nbsp; [Credits](docs/credits.md)
+
+## A window
+
+The last image in [*We Taught Rocks to Think*](https://github.com/preetchangede/astra_motion_graphics_video/releases/tag/rocks-v1.0) gave the machine its first words. This film begins in the same typeface, inside the machine that typed them.
+
+<p align="center"><img src="docs/preview.webp" width="624" alt="Six moving extracts. The server aisle splits above Earth, a solar prominence curls, a fan turns, and a beam resolves into topography."></p>
+
+| A room with no windows | The view it asks for |
+| --- | --- |
+| ![Machined server racks seen down the aisle](docs/stills/corridor.jpg) | ![The night side of Earth](docs/stills/cities.jpg) |
+| **One star** | **Forty leaves of silicon** |
+| ![Simulated convective filaments and loops on the Sun](docs/stills/sun.jpg) | ![Gold conductors and unfolding photovoltaic cells](docs/stills/wafer.jpg) |
+| **Energy in** | **Energy out** |
+| ![A die heating beneath a network of copper traces](docs/stills/copper.jpg) | ![A ribbon of invisible infrared light, drawn in amber](docs/stills/infrared.jpg) |
+| **An eight-bay compute module** | **An optical link** |
+| ![An exploded view of the module](docs/stills/bus.jpg) | ![Looking into the dark telescope at the station](docs/stills/eye.jpg) |
+| **A beam becomes a map** | **The first morning** |
+| ![Lines following the height of the land](docs/stills/terrain.jpg) | ![An early sun lighting a river and forest](docs/stills/forest.jpg) |
+
+## Picture and sound
+
+The camera, spacecraft, light transport, atmosphere and print are driven by a [C++ renderer](src/film.cpp) built for four CPU cores. The 3,744 frames are independently recoverable. Only the Earth atlas uses external imagery. The Sun, the hardware and the mountain valley are generated in code.
+
+The score, *A Room with a View*, sets a five-note figure for piano, harp, strings, horn and synthetic resonators. The soundtrack uses individual instrument recordings and a synthetic English narrator. The [effects session](sound/foley.py) builds each sound from oscillators, physical resonances, noise and the same terrain samples used to draw the landscape.
+
+The orbital computer is fictional. The [sizing model](pipeline/mission.py) supplies the numbers on screen. One megawatt in full sunlight and one megawatt around the clock need very different amounts of silicon.
+
+## In the project
+
+| Path | Start here |
+| --- | --- |
+| [src](src) | Scene geometry, materials, camera paths, motion, optics, light and lettering |
+| [pipeline](pipeline) | Physical estimates, field generation, exposure settings, screening and delivery |
+| [sound](sound) | [Script](sound/lines.txt), score, sound design, voice recording and mastering |
+| [art](art) | Selected instrument notes, 33 narration takes, fonts and their licences |
+| [docs](docs) | Stills, moving extract, storyboard, calculations and instructions |
+
+The [build guide](docs/build.md) includes a low-resolution test, a workprint, a native render and separate encoders for viewing and editing.
