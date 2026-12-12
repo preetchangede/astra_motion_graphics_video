@@ -66,7 +66,7 @@ inline V material(const Stage&s,const Reserve&m,RTCRayHit& ray,V p,V d,float dis
     U inst=ray.hit.instID[0],idx=ray.hit.primID;
     float high=sm(921.f,16116.f,s.param[0]);
     float sun=max(0.f,dot(d,sunlight)),fwd=pow5(sun);
-    float px=dist/(s.cam.focal*s.h);
+    float px=dist/(s.cam.focal*1080);
     V c;
     if(inst!=RTC_INVALID_GEOMETRY_ID){
         U id=ray.hit.instPrimID[0];
@@ -110,7 +110,8 @@ inline V material(const Stage&s,const Reserve&m,RTCRayHit& ray,V p,V d,float dis
         V n=norm(g.normals[tri.a]*w+g.normals[tri.b]*u+g.normals[tri.c]*v);
         float exposure=sm(sunAngle+.019f,sunAngle-.014f,horizon);
         float tex=fb2(p.x*.0232f,p.z*.0232f,3);
-        float grain=noise(p.x*.149f,p.z*.149f);
+        float grain=noise(p.x*.149f,p.z*.149f)*(.37f+.63f*sm(12,1,px));
+        tex*=.57f+.43f*sm(27,4,px);
         float mist=fb2(p.x*.00171f,p.z*.00131f,3);
         if(alt<=0){
             // The low-sun glint skims across a river in the basin.
@@ -141,11 +142,18 @@ inline V material(const Stage&s,const Reserve&m,RTCRayHit& ray,V p,V d,float dis
                 hue=mix(hue,mix(V{.05f,.073f,.051f},V{.139f,.108f,.053f},shrub)*(.64f+.26f*grain),local);
                 exposure*=mix(1.f,block,local);
             }
-            float fractal=(.797f+.28f*mist+.41f*tex+.256f*grain);
+            float fractal=(.851f+.287f*mist+.351f*tex+.22f*grain);
             V diffuse=V{1.141f,.85f,.528f}*(exposure*l*(1.191f+.364f*snow));
             V sky=V{.291f,.507f,.697f}*((.1f+.281f*sq(ao))*(1-.648f*local));
             c=hue*(diffuse+sky)*fractal*(.437f+.563f*ao);
         }
+    }
+    if(high>0){
+        float m0=fb2(.000237f*p.x+17,p.z*.000173f,4);
+        float soft=sm(.261f,.641f,m0);
+        c*=1-.244f*high*soft;
+        c+=V{.009f,.021f,.027f}*(.231f+soft)*high;
+        c=mix(c,V(c.lum()),.151f*high);
     }
     c=haze(c,dist,p,d,sun,high,fwd);
     return c;

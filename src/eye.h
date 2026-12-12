@@ -1,5 +1,6 @@
 #pragma once
 #include "relay.h"
+#include "decode.h"
 namespace surveyor {
 using bus::offwhite;using relay::R;
 constexpr V terminal{.775f,.831f,.549f};
@@ -115,6 +116,8 @@ inline void set(Stage&s){
 }
 inline void transmission(Plate&p,const Stage&s) {
     float t=s.t,launch=s.param[0],move=s.param[2];
+    const bool unpack=t>=124;
+    if(unpack){launch=1;move=1;}
     V a=p.project(s.cam,s.aux[0]),b=p.project(s.cam,s.aux[0]+s.aux[1]*2.74f);
     if(t<120.904f) {
         float blink=sm(120.01f,119.003f,t);
@@ -128,7 +131,7 @@ inline void transmission(Plate&p,const Stage&s) {
     float fire=sm(120.449f,121.017f,t);
     if(fire<=0)return;
     float fade=sm(123.018f,121.93f,t);
-    for(auto&c:p.pix)c*=fade;
+    if(!unpack)for(auto&c:p.pix)c*=fade;
     V v=norm(V{b.x-a.x,b.y-a.y,0});
     V cen{p.w*.5f,p.h*.5f,1};
     // Change scale as the camera crosses the beam. Under the microscope
@@ -160,8 +163,9 @@ inline void transmission(Plate&p,const Stage&s) {
         float heat=fract(freq+(t-121.8f)*(.75f+.56f*d));
         V color=mix(V{1,.272f,.049f},V{1,.892f,.65f},hue);
         V last;
-        for(int i=0;i<=143;i++){
-            float l=float(i)/143;
+        int steps=unpack?493:143;
+        for(int i=0;i<=steps;i++){
+            float l=float(i)/steps;
             float x=mix(max(-1.085f,r),min(1.085f,finish),l);
             if(finish<=r||x<r||x>finish)continue;
             float q=.5f+x*.461f;
@@ -176,6 +180,18 @@ inline void transmission(Plate&p,const Stage&s) {
             float vis=mix(.049f,.26f,sm(121.761f,122.921f,t))+.72f*growth;
             float bring=amp*fire*vis*(1+.69f*move*lift)*(1+near*4.74f+pulse*2);
             V c=mix(color,spark,clamp(growth*(.47f+g),0.f,1.f));
+            if(unpack){
+                float clock=t+.691f*g-.256f*x;
+                float lock=ez(123.766f,125.431f,clock)*sm(124.f,124.707f,t);
+                float gleam=gl((clock-125.014f)*7.43f);
+                V mark=valley::mapping(s,x,g*1.36f);
+                point=mix(point,mark,lock);
+                bring*=sm(126.19f,125.179f,clock)*(1+1.87f*gleam);
+                float reading=wave(124.584f,124.931f,125.898f,126.27f,t)*gl((clock-125.355f)*32);
+                bring*=1+reading*6.1f;
+                if(reading>.5f&&hue>.691f)p.disk(point,1.95f,vanilla*reading*.63f);
+                c=mix(c,mix(spark,vanilla,hue),lock);
+            }
             if(i>0)p.line(last,point,c,bring);
             if(near>.45f&&lift>.1f)p.disk(point,1.921f,c*bring*near*2);
             last=point;
