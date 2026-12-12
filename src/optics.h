@@ -103,6 +103,7 @@ V Stage::trace(V o,V d,float& depth,int bounce)const{
   float a=light.haze*depth; color=mix(color,light.fogColor,1-g(a));
  }
  if(m.kind==Die&&m.a==1)color=emit+(color-emit)*(.34f*sm(31.1f,31.82f,t));
+ if(m.kind==Board&&m.a==1)color*=sm(34.17f,34.77f,t);
  return positive(color);
 }
 

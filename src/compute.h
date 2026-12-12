@@ -118,6 +118,7 @@ void package(Stage&s){
  s.pop();
 }
 }
+#include "card.h"
 void Stage::compute(){
  using namespace engine;
  using lab::path;
@@ -146,4 +147,6 @@ void Stage::compute(){
  contrast=1.085f;exposure=.759f+.07f*small;
  bloom=.124f+.046f*small;halation=.078f-.038f*small;
  engine::package(*this);
+ circuitry(*this);
+ cooler(*this);
 }

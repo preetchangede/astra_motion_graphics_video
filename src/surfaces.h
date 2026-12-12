@@ -139,6 +139,28 @@ void Stage::material(Mat &m,V p,V uv,V n,V d,V&emit,V&normal)const{
   m.albedo*=1+.105f*satin+.048f*fleck;
   normal=norm(n+V{satin*.005f,fleck*.004f,satin*.003f});
  }
+ if(chapter==4&&(m.kind==Metal||m.kind==Panel||m.kind==Black)){
+  float grain=noise(uv.x*111,uv.z*8+uv.y*83);
+  float lamb=noise(uv.x*38+uv.y*110,uv.z*451);
+  float glint=noise(uv.x*812+uv.y*211,uv.z*618);
+  float u=grain*.083f+lamb*.074f+glint*.043f;
+  float k=m.kind==Panel?1.f:.37f;
+  m.albedo*=1+u*k;
+  m.rough+=u*.17f*k;
+  normal=norm(n+V{grain,lamb,glint}*(.0041f*k));
+  float scan=gl((p.x-13.f*(t-36.4f)+p.z*.42f)*1.49f);
+  emit=frost*(scan*.069f*k);
+ }
+ if(m.kind==Board){
+  float x=abs(uv.x),z=abs(uv.z);
+  float q=fract(uv.x*4.13f);
+  float travel=z+.43f*min(.83f,abs(x-z*.46f));
+  float trace=sm(.77f,.906f,::tri(21*travel))*sm(.067f,.31f,q);
+  float route=sm(.872f,.99f,::tri(12*x))*sm(.011f,.17f,fract(z*2.1f));
+  m.albedo+=V{.067f,.069f,.041f}*(trace+.64f*route);
+  float front=x-10*(t-34.5f)+z*.48f;
+  emit=honey*(gl(front*2.14f)*(.48f*trace+route*.286f)*sm(34.19f,34.6f,t));
+ }
  if(m.kind==Lane){
   float x=m.a==0?p.x:p.z;
   float front=m.a==0?27.83f+.069f*m.b:28.59f+.065f*m.b;
