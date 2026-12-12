@@ -1,5 +1,5 @@
 #pragma once
-#include "math.h"
+#include "planet.h"
 #include <embree4/rtcore.h>
 
 enum Kind : unsigned char {
@@ -7,11 +7,15 @@ enum Kind : unsigned char {
     Black,
     Porcelain,
     Glass,
-    Quartz,
-    Liquid,
-    Boule,
-    Wafer,
-    Cut,
+    Cell,
+    Pipe,
+    Screen,
+    Foil,
+    Iris,
+    Cooling,
+    Aperture,
+    FoilBlack,
+    Grille,
     Die,
     Board,
     Lane,
@@ -73,7 +77,10 @@ struct LightRig {
 struct Stage {
     float t;
     int w, h, quality;
+    Planet planet;
     Camera cam;
+    float space=0, power=1;
+    V solar=norm(V{-.55f,.81f,.53f}),earthward=-Y;
     LightRig light;
     float exposure = 1, black = 0, bloom = .19f, halation = .09f, grain = 1, ao = 1, contrast = 1;
     float vignette = .42f, dispersion = .24f;
@@ -259,15 +266,17 @@ struct Stage {
         rtcCommitScene(scene);
     }
     void setup();
-    void sand();
-    void silicon();
-    void fab();
-    void compute();
-    void intelligence();
+    void room();
+    void orbit();
+    void energy();
+    void thermal();
+    void assembly();
+    void network();
+    void forest();
     V sky(V d) const;
     V environment(V p, V d, float rough) const;
     V trace(V o, V d, float& depth, int bounce = 0) const;
-    V inQuartz(V p, V d, V n, V uv, Mat m) const;
+
     void material(Mat& m, V p, V uv, V n, V d, V& emission, V& normal) const;
 };
 struct Contact {

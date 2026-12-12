@@ -1,0 +1,16 @@
+CXX ?= g++
+FLAGS ?= -std=c++17 -O3 -ffast-math -march=native -fopenmp -Wall -Wno-missing-field-initializers
+PYTHON ?= build/env/bin/python
+export OMP_NUM_THREADS ?= 4
+export OMP_WAIT_POLICY ?= PASSIVE
+export OPENBLAS_NUM_THREADS = 1
+
+all: build/film atlas build/type.bin
+build/film: src/film.cpp $(wildcard src/*.h)
+	mkdir -p build
+	$(CXX) $(FLAGS) -Ibuild/include $< -o $@ -l:libembree4.so.4
+atlas: build/globe.bin
+build/globe.bin: pipeline/atlas.py $(wildcard art/earth/*)
+	$(PYTHON) $<
+build/type.bin: pipeline/type.py $(wildcard art/type/*.ttf)
+	$(PYTHON) $< > build/fonts.log

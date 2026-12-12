@@ -102,9 +102,7 @@ struct Plate : Grid<V> {
     void shade(const Stage& scene, float jitterx, float jittery);
     void lens(const Stage& s);
     void overlay(const Stage& s);
-    void sparks(const Stage& s);
-    void neurons(const Stage& s);
-    void type(float time);
+    void type(const Stage&);
     vector<unsigned char> grade(const Stage& s, int frame);
 };
 void Plate::shade(const Stage& s, float jitterx, float jittery) {
@@ -146,7 +144,7 @@ void Plate::lens(const Stage& s) {
     // Gather a depth-gated golden-angle disc. The near sheet can softly
     // occlude the far sheet without allowing background into a sharp edge.
     Grid<V> copy = *this;
-    int count = s.quality ? 25 : 12;
+    int count = s.quality ? 18 : 9;
     V taps[32];
     for (int i = 0; i < count; i++)
         taps[i] = cir(i * 2.399963f, sqrtf((i + .55f) / count));
