@@ -5,6 +5,7 @@ template <class T> struct Grid {
     vector<T> pix;
     Grid(int w, int h) : w(w), h(h), pix(w * h) {}
     T& at(int i, int j) { return pix[i + j * w]; }
+    const T& at(int i, int j) const { return pix[i + j * w]; }
     T edge(int i, int j) const { return pix[clamp(i, 0, w - 1) + w * clamp(j, 0, h - 1)]; }
     T get(float x, float y) const {
         x = clamp(x, 0.f, w - 1.001f);

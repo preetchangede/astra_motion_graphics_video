@@ -38,11 +38,11 @@ struct Volume {
                     float swirl=fb(a,3);
                     float v=fb(a+V{3.37f,-11,21.56f},3);
                     V uv=a+V{swirl,.42f*swirl+.491f*v,v}*.792f;
-                    float fine=fb(uv*2.171f,4);
+                    float fine=fb(uv*2.171f,4)+.201f*noise(uv*6.75f);
                     float lobe=.84f-sq(dx+.758f*swirl)-sq(dz+.691f*v);
-                    float cloud=lobe+.51f*fine+.526f*swirl+.323f*v;
+                    float cloud=lobe+.661f*fine+.526f*swirl+.323f*v;
                     float mass=sq(sat(cloud*1.37f))*(.854f+.62f*fine+.351f*swirl);
-                    float f=mass*(.119f+.394f*d0)*fade;
+                    float f=mass*(.129f+.367f*d0)*fade;
                     f*=sm(3.15f,2.17f,r2)*sm(0,.991f,min(float(x),float(z))*.11f);
                     f*=sm(0,.997f,min(float(w-x),float(d-z))*.11f);
                     float fire=0;
@@ -79,7 +79,7 @@ struct Volume {
         float a=max(0.f,max(max(min(m.x,u.x),min(m.y,u.y)),min(m.z,u.z)));
         float b=min(min(max(m.x,u.x),max(m.y,u.y)),max(m.z,u.z));
         if(b<=a)return out;
-        float step=.387f;
+        float step=.351f;
         V p=(o-lower+n*(a+offset*step))/pitch;
         V ds=n*(step/pitch);
         float kf=.413f+.692f*pow4(sat(dot(n,sunlight)));
