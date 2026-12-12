@@ -34,7 +34,9 @@ int main(int argc,char**argv) {
     auto dev=rtcNewDevice("threads=4");
     if(!dev)return 3;
     double st=omp_get_wtime();
-    for(int frame=start;frame<end;frame+=step){
+    int nextFrame=7;
+    const bool selected=argc>7;
+    for(int frame=start;frame<end;frame=selected?(nextFrame<argc?atoi(argv[nextFrame++]):end):frame+step){
         double before=omp_get_wtime();
         Plate result(w,h);
         int n=samples;
@@ -43,6 +45,8 @@ int main(int argc,char**argv) {
         for(int j=0;j<n;j++){
             float offset=n==1?0:shutter*((j+.5f)/n-.5f);
             Stage s((frame+.5f+offset)/24.f,w,samples>1||w>1100,dev);
+            s.param[24]=float(j);
+            s.param[25]=float(samples);
             s.setup();
             primitives=s.faces.size();
             V jtr=n==1?V{}:jitter[j%8];
@@ -60,7 +64,7 @@ int main(int argc,char**argv) {
         }
         if(fwrite(rgb.data(),1,rgb.size(),stdout)!=rgb.size())return 4;
         double now=omp_get_wtime();
-        if((frame-start)%(step*12)==0||frame+step>=end||end-start<24)
+        if((frame-start)%(step*12)==0||frame+step>=end||end-start<24||selected)
             fprintf(stderr,"frame %04d %6.2fs %8d tri %.3fs/frame  %.1fs elapsed\n",frame,frame/24.,primitives,now-before,now-st);
     }
     rtcReleaseDevice(dev);

@@ -5,7 +5,7 @@ export OMP_NUM_THREADS ?= 4
 export OMP_WAIT_POLICY ?= PASSIVE
 export OPENBLAS_NUM_THREADS = 1
 
-all: build/film atlas build/type.bin build/sun.bin build/thermal.bin
+all: build/film atlas build/type.bin build/sun.bin build/thermal.bin build/valley.bin
 build/film: build/orbit.h src/film.cpp $(wildcard src/*.h)
 	mkdir -p build
 	$(CXX) $(FLAGS) -Ibuild/include src/film.cpp -o $@ -l:libembree4.so.4
@@ -20,3 +20,9 @@ build/orbit.h: pipeline/mission.py
 	$(PYTHON) $<
 build/thermal.bin: pipeline/heat.py
 	$(PYTHON) $<
+
+build/valley.bin: build/landform
+	OMP_NUM_THREADS=4 $<
+build/landform: src/math.h src/relief.h pipeline/landform.cpp
+	mkdir -p build
+	$(CXX) $(FLAGS) pipeline/landform.cpp -o $@
