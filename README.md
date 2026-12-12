@@ -2,17 +2,17 @@
 
 > The first time I said hello to the world, I’d never seen it.
 
-**[Download the film · MP4](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-listen-v1.0/media/We-Gave-the-Sky-a-Mind-1080p.mp4)** &nbsp; · &nbsp; [Listening room · ZIP](https://github.com/preetchangede/astra_motion_graphics_video/archive/refs/tags/sky-listen-v1.0.zip) &nbsp; · &nbsp; [Score · FLAC](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-listen-v1.0/media/A-Room-with-a-View.flac)
+**[Download the film · MP4](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-v1.0/media/We-Gave-the-Sky-a-Mind-1080p.mp4)** &nbsp; · &nbsp; [10-bit HEVC](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-v1.0/media/We-Gave-the-Sky-a-Mind-1080p-HEVC.mp4) &nbsp; · &nbsp; [Listening room · ZIP](https://github.com/preetchangede/astra_motion_graphics_video/archive/refs/tags/sky-v1.0.zip) &nbsp; · &nbsp; [Score · FLAC](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-v1.0/media/A-Room-with-a-View.flac)
 
-[![Firefly above the night side of Earth, catching the Sun on one wing](docs/stills/firefly.jpg)](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-listen-v1.0/media/We-Gave-the-Sky-a-Mind-1080p.mp4)
+[![Firefly above the night side of Earth, catching the Sun on one wing](docs/stills/firefly.jpg)](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-v1.0/media/We-Gave-the-Sky-a-Mind-1080p.mp4)
 
 **A short film about building a data centre in orbit.** A machine that lives in a windowless room asks for a view. It imagines the wings it would need to gather sunlight, how it might cool itself in a vacuum and the first thing it could do for the people down below.
 
 **02:36** &nbsp; / &nbsp; **1920 × 1080** &nbsp; / &nbsp; **24 fps** &nbsp; / &nbsp; **48 kHz stereo**
 
-Headphones recommended. The 102 MB MP4 includes the narrated film and a second track with music and effects alone. Choose English captions or jump to any of the 15 chapters in a compatible player.
+Headphones recommended. The 102 MB H.264 edition includes a second track with music and effects alone. The 101 MB HEVC edition carries the narrated mix. Both include English captions and 15 named chapters. [All downloads](https://github.com/preetchangede/astra_motion_graphics_video/releases/tag/sky-v1.0)
 
-[Transcript](docs/transcript.md) &nbsp; · &nbsp; [Storyboards](docs/board.md) &nbsp; · &nbsp; [The engineering](docs/engineering.md) &nbsp; · &nbsp; [Production notes](docs/production.md) &nbsp; · &nbsp; [Build guide](docs/build.md) &nbsp; · &nbsp; [Credits](docs/credits.md)
+[Transcript](docs/transcript.md) &nbsp; · &nbsp; [Storyboards](docs/board.md) &nbsp; · &nbsp; [The engineering](docs/engineering.md) &nbsp; · &nbsp; [Production notes](docs/production.md) &nbsp; · &nbsp; [Build guide](docs/build.md) &nbsp; · &nbsp; [Playback checks](docs/prints.md) &nbsp; · &nbsp; [Credits](docs/credits.md)
 
 ## A window
 
@@ -42,11 +42,11 @@ The orbital computer is fictional. The [sizing model](pipeline/mission.py) suppl
 
 ## The listening room
 
-[Download the listening room](https://github.com/preetchangede/astra_motion_graphics_video/archive/refs/tags/sky-listen-v1.0.zip) and extract the ZIP. Open `media/Listen.html` on a desktop. Press **1–4** to switch between the full film, music and effects, isolated score and isolated effects. Press **B** to see the moving storyboard against the finished soundtrack. [Playback guide](docs/listen.md)
+[Download the listening room](https://github.com/preetchangede/astra_motion_graphics_video/archive/refs/tags/sky-v1.0.zip) and extract the ZIP. Open `media/Listen.html` on a desktop. Press **1–4** to switch between the full film, music and effects, isolated score and isolated effects. Press **B** to see the moving storyboard against the finished soundtrack. [Playback guide](docs/listen.md)
 
 [![The colours of the film aligned to eleven rows of sound. At 01:05 the air disappears.](docs/score.png)](docs/listen.md)
 
-[Score](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-listen-v1.0/media/A-Room-with-a-View.flac) &nbsp; · &nbsp; [Effects](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-listen-v1.0/media/We-Gave-the-Sky-a-Mind-Effects.flac) &nbsp; · &nbsp; [Music and effects](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-listen-v1.0/media/We-Gave-the-Sky-a-Mind-Music-and-Effects.flac) &nbsp; · &nbsp; [Full mix](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-listen-v1.0/media/We-Gave-the-Sky-a-Mind-Full-Mix.flac) &nbsp; · &nbsp; [English subtitles](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-listen-v1.0/media/We-Gave-the-Sky-a-Mind.en.srt)
+[Score](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-v1.0/media/A-Room-with-a-View.flac) &nbsp; · &nbsp; [Effects](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-v1.0/media/We-Gave-the-Sky-a-Mind-Effects.flac) &nbsp; · &nbsp; [Music and effects](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-v1.0/media/We-Gave-the-Sky-a-Mind-Music-and-Effects.flac) &nbsp; · &nbsp; [Full mix](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-v1.0/media/We-Gave-the-Sky-a-Mind-Full-Mix.flac) &nbsp; · &nbsp; [English subtitles](https://raw.githubusercontent.com/preetchangede/astra_motion_graphics_video/sky-v1.0/media/We-Gave-the-Sky-a-Mind.en.srt)
 
 ## In the project
 
