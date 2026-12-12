@@ -1,0 +1,1 @@
+void Plate::type(float){}
