@@ -55,7 +55,6 @@ The five notes F♯, C♯, G♯, A and C♯ connect the score to the first film.
 
 The [music](../sound/score.py) goes through six buses. The [sound effects](../sound/foley.py) use four more. The [mix](../sound/mix.py) applies dialogue-sensitive gain and a small reduction in the speech band. The alternate music-and-effects track has its own undipped master.
 
-
 ### Reading the score
 
 ![Timeline of rendered colours, voice, six instruments and four sound-effects groups](score.png)
