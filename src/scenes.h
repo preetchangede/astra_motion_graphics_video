@@ -6,7 +6,8 @@ void Stage::energy(){if(t<772.f/24)helium::build(*this);else if(t<44)wing::foil(
 #include "rotor.h"
 void Stage::thermal(){if(t<60)furnace::trace(*this);else if(t<70)rotor::build(*this);else if(t<75)coolant::build(*this);else radiant::build(*this);}
 #include "bus.h"
-void Stage::assembly(){bus::surface(*this);}
+#include "upset.h"
+void Stage::assembly(){if(t<98.625f)bus::surface(*this);else upset::stage(*this);}
 void Stage::network(){}
 void Stage::forest(){}
-inline void sceneEffects(Plate&p,const Stage&s){if(s.t>=25 && s.t<772.f/24)helium::emulsion(p,s);else if(s.t>=40.5f&&s.t<52)engraved::annotate(p,s);else if(s.t>=52&&s.t<60)furnace::display(p,s); if(s.t>57.45f&&s.t<70)rotor::whirl(p,s);if(s.t>=70&&s.t<89)radiant::paint(p,s);if(s.t>=89&&s.t<98.625f)bus::curtain(p,s);}
+inline void sceneEffects(Plate&p,const Stage&s){if(s.t>=25 && s.t<772.f/24)helium::emulsion(p,s);else if(s.t>=40.5f&&s.t<52)engraved::annotate(p,s);else if(s.t>=52&&s.t<60)furnace::display(p,s); if(s.t>57.45f&&s.t<70)rotor::whirl(p,s);if(s.t>=70&&s.t<89)radiant::paint(p,s);if(s.t>=89&&s.t<98.625f)bus::curtain(p,s);if(s.t>=98.625f&&s.t<104)upset::draw(p,s);}
