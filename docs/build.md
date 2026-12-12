@@ -83,6 +83,8 @@ The public MP4 profiles use two passes and the same BT.709 conversion. The print
 
 Use `python3 pipeline/encode.py --mux-only share` after changing sound alone, if `build/picture-share.mp4` is still present. The verifier expects the matching PCM prints and English caption file. It checks the frame clock, every presentation timestamp, chapter positions, subtitle round-trip, stereo sample rates, duration, integrated loudness and audio offsets at 14 anchors.
 
+For an additional check on compression, run `python3 pipeline/fidelity.py exports/*.mp4` before removing the native frames. This decodes each movie against a fresh BT.709 conversion of its source. It writes per-frame structural similarity measurements and a chapter summary in `build/`. The metric can locate a shot worth inspecting. It cannot judge the composition or motion of that shot.
+
 ## Voice
 
 `sound/lines.txt` holds onset, rate and copy for each take. Replaying the included takes needs no speech model. For new speech, install `requirements-voice.txt`, place the [Kokoro ONNX v1.0 files](https://github.com/thewh1teagle/kokoro-onnx/releases/tag/model-files-v1.0) in `build/tts/` and run `python3 sound/read.py 12` to replace zero-based take 12. `all` replaces every take. The [recording script](../sound/read.py) includes the blend and trimming logic. Check the gap after the edited take before running `make sound` again.
