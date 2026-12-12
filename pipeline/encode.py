@@ -207,7 +207,7 @@ def layback(kind, video):
             "0",
         ]
     args += [
-        "-map_metadata",
+        "-map_metadata:g",
         "-1",
         "-map_chapters",
         "4",
@@ -217,17 +217,11 @@ def layback(kind, video):
         "48000",
         "-ac",
         "2",
-        "-aspect",
-        "16:9",
     ] + COLOR
     if kind == "master":
         args += ["-c:a", "pcm_s24le"]
     else:
-        codec = "hevc" if kind == "hevc" else "h264"
         args += [
-            "-bsf:v",
-            codec
-            + "_metadata=sample_aspect_ratio=1/1:colour_primaries=1:transfer_characteristics=1:matrix_coefficients=1:video_full_range_flag=0",
             "-c:a",
             "aac",
             "-b:a:0",
