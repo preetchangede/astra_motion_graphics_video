@@ -253,7 +253,7 @@ void Plate::sparks(const Stage& s){
   V color=mix(honey,warm,rng.f())*(.23f*pow4(r)*(.54f+.46f*cosf(i+1.9f*t)));
   if(q.x<0||q.y<0||q.x>=w||q.y>=h||q.z>z.at(q.x,q.y)||p.len2()<1.19f)continue;
   float coc=1+3*abs(q.z-s.cam.focus);
-  disk(q,.79f*coc,color*(1/coc));
+  disk(q,.79f*coc,color*(sm(9.62f,8.65f,t)/coc));
  }
  if(t<fracture)return;
  float onset=sm(fracture,fracture+.061f,t),end=sm(9.63f,8.1f,t);

@@ -8,7 +8,7 @@
 #include "surfaces.h"
 #include "type.h"
 void Stage::setup(){
- if(t<9.03f)sand();
+ if(t<7.8f)sand();
  else if(t<21.5f)silicon();
  else if(t<30.5f)fab();
  else if(t<42)compute();
@@ -18,6 +18,22 @@ void Stage::setup(){
 }
 void Plate::overlay(const Stage& s){
  if(s.chapter==1)sparks(s);
+ if(s.t>8.4f&&s.t<13.27f){
+  RNG rn{9213};
+  float gate=wave(8.4f,9.8f,11.62f,13.27f,s.t);
+  for(int i=0;i<1860;i++){
+   float u=fract(rn.f()+s.t*rn.range(.32f,1.27f)),v=rn.f();
+   float age=sin(u*pi);
+   float size=.38f+1.74f*pow4(v);
+   float ang=rn.f()*tau+s.t*.83f+u*.43f;
+   V loc=xz(ang,.54f+rn.f()*2.69f+.17f*u)+Y*(u*(.16f+1.6f*pow4(rn.f())));
+   V p=project(s.cam,loc);
+   if(p.x<0||p.y<0||p.x>=w||p.y>=h||p.z>z.at(p.x,p.y))continue;
+   float f=1+abs(1-s.cam.focus/p.z)*5;
+   V c=honey*(gate*sq(age)*(.37f+1.37f*v)/(f*f));
+   disk(p,size*f,c);if(i%17==0)disk(p,size*f*4,c*.062f);
+  }
+ }
  if(s.chapter>=4)neurons(s);
 }
 static const V jitter[]={{-.22f,.18f,0},{.22f,-.18f,0},{-.36f,-.31f,0},{.36f,.31f,0},{.04f,-.42f,0},{-.04f,.42f,0},{.455f,-.035f,0},{-.455f,.035f,0}};
