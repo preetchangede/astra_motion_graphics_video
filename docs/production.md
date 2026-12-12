@@ -36,7 +36,11 @@ Four nested grids range from 64 m to 1 m spacing. The forest uses 20 branching t
 
 Light is integrated through the mist using the shadow heights of the ridges and crowns. The [smoke](../src/plume.h) has a separate 208 × 164 × 220 density volume at quarter-metre spacing. One pass integrates incoming sunlight through this volume. A second pass follows the camera rays. The full-resolution depth buffer handles the fine edges where branches cover the smoke. The instrument colours and heat signature are authored for the shot.
 
-An exposure usually contains several evaluations at slightly different times and pixel offsets. The fast fold into the message uses eleven. After integration, the print gets a multi-scale glow, a restrained warm halo, lens dispersion, a highlight shoulder and grain.
+![Smoke lit from above and sparks caught between two out-of-focus trees](stills/embers.jpg)
+
+The 3,744 frames use 18,788 exposures. Most combine light sampled at slightly different times and pixel offsets. The fast fold into the message uses eleven. After integration, the print gets a multi-scale glow, a restrained warm halo, lens dispersion, a highlight shoulder and grain.
+
+![Camera samples leave the branches and collapse into one point](stills/fold.jpg)
 
 ## A Room with a View
 
@@ -50,3 +54,12 @@ The five notes F♯, C♯, G♯, A and C♯ connect the score to the first film.
 * At **02:25.375**, the stereo width and pitch range of a grain cloud collapse to a small contact at the centre. The terminal keeps the original typing rhythm.
 
 The [music](../sound/score.py) goes through six buses. The [sound effects](../sound/foley.py) use four more. The [mix](../sound/mix.py) applies dialogue-sensitive gain and a small reduction in the speech band. The alternate music-and-effects track has its own undipped master.
+
+
+### Reading the score
+
+![Timeline of rendered colours, voice, six instruments and four sound-effects groups](score.png)
+
+Each column covers two frames of picture and 4,000 stereo samples. The strip preserves the vertical arrangement of colour in the second frame of each pair. The brighter core of each waveform shows its root mean square level. The fainter edge follows the peak. Each row has its own scale so even the small transients are legible.
+
+The shaded interval after the fan shows the gap between the air disappearing and the liquid entering. The only sound in the middle of that space is the machine speaking. These traces come from eleven session buses with the fan mute applied. Shared reverberation, speech ducking and final limiting happen separately. [Regenerate the chart](../pipeline/scorecard.py) with `make scorecard`.

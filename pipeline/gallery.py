@@ -31,6 +31,8 @@ def stills():
         "terrain": 3010,
         "forest": 3155,
         "sensor": 3278,
+        "embers": 3438,
+        "fold": 3469,
     }
     for name, frame in choices.items():
         read_frame(frame).save(out / f"{name}.jpg", quality=94, subsampling=0, optimize=True)
