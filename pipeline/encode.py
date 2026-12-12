@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Encode native pictures and attach sound, chapters and optional English captions."""
 
-from pathlib import Path
-from argparse import ArgumentParser
-from subprocess import Popen, run
-from shutil import copyfileobj
 import time
+from argparse import ArgumentParser
+from pathlib import Path
+from shutil import copyfileobj
+from subprocess import Popen, run
 
 TITLE = "We Gave the Sky a Mind"
 SLUG = TITLE.replace(" ", "-")

@@ -1,16 +1,16 @@
 """Audit streams, chapters, timeline continuity, captions, sound offsets and entire-file decode."""
 
-from pathlib import Path
 import argparse
 import hashlib
 import json
 import subprocess as sp
+from pathlib import Path
 
 import numpy as np
-import soundfile as sf
-from scipy.signal import correlate
 import pyloudnorm as pyln
-from encode import SLUG, CHAPTERS, LENGTH, DEST, FPS
+import soundfile as sf
+from encode import CHAPTERS, DEST, FPS, LENGTH, SLUG
+from scipy.signal import correlate
 
 rate = 48000
 count = rate * LENGTH // FPS
@@ -90,15 +90,15 @@ def check_audio(movie, i, ref, pcm):
     assert np.abs(out).max() < 1
     silence = float(np.max(abs(out[int(65.196 * rate) : int(66.148 * rate)])))
     assert silence < 1.0e-3, silence
-    return dict(
-        index=i,
-        integrated_lufs=round(loudness, 2),
-        sample_peak_dbfs=round(float(20 * np.log10(np.abs(out).max())), 2),
-        worst_offset_samples=max(map(abs, offsets)),
-        min_correlation=round(min(similarity), 6),
-        lossless=pcm,
-        samples=count,
-    )
+    return {
+        "index": i,
+        "integrated_lufs": round(loudness, 2),
+        "sample_peak_dbfs": round(float(20 * np.log10(np.abs(out).max())), 2),
+        "worst_offset_samples": max(map(abs, offsets)),
+        "min_correlation": round(min(similarity), 6),
+        "lossless": pcm,
+        "samples": count,
+    }
 
 
 def audit(movie):
@@ -109,9 +109,11 @@ def audit(movie):
 
     (v,) = streams("video")
     assert (v["width"], v["height"]) == (1920, 1080)
+    assert v["sample_aspect_ratio"] == "1:1" and v["display_aspect_ratio"] == "16:9"
+    assert float(v["start_time"]) == 0 and float(v["duration"]) == LENGTH / FPS
     assert v["r_frame_rate"] == v["avg_frame_rate"] == "24/1" and int(v["nb_frames"]) == LENGTH
     assert [v[f] for f in ("color_space", "color_transfer", "color_primaries")] == ["bt709"] * 3
-    assert int(round(float(data["format"]["duration"]) * rate)) == count
+    assert round(float(data["format"]["duration"]) * rate) == count
     assert (
         v["pix_fmt"] == {"h264": "yuv420p", "hevc": "yuv420p10le", "prores": "yuv422p10le"}[v["codec_name"]]
     )
@@ -134,7 +136,10 @@ def audit(movie):
     audio = streams("audio")
     assert len(audio) == (1 if v["codec_name"] == "hevc" else 2)
     assert audio[0]["disposition"]["default"] == 1
+    if len(audio) == 2:
+        assert audio[1]["disposition"]["default"] == 0
     for a in audio:
+        assert a["codec_name"] == ("pcm_s24le" if movie.suffix == ".mov" else "aac")
         assert int(a["sample_rate"]) == rate and int(a["channels"]) == 2
         assert abs(float(a["duration"]) - 156) < 0.0001 and abs(float(a["start_time"])) < 0.0001
     if movie.suffix == ".mp4":
@@ -172,19 +177,19 @@ def audit(movie):
     ]
     with movie.open("rb") as f:
         checksum = hashlib.file_digest(f, "sha256").hexdigest()
-    return dict(
-        name=movie.name,
-        frames=LENGTH,
-        width=v["width"],
-        height=v["height"],
-        codec=v["codec_name"],
-        bits_per_second=int(v["bit_rate"]),
-        duration=float(v["duration"]),
-        captions=len(streams("subtitle")),
-        audio=sounds,
-        chapters=len(CHAPTERS),
-        sha256=checksum,
-    )
+    return {
+        "name": movie.name,
+        "frames": LENGTH,
+        "width": v["width"],
+        "height": v["height"],
+        "codec": v["codec_name"],
+        "bits_per_second": int(v["bit_rate"]),
+        "duration": float(v["duration"]),
+        "captions": len(streams("subtitle")),
+        "audio": sounds,
+        "chapters": len(CHAPTERS),
+        "sha256": checksum,
+    }
 
 
 def main():
