@@ -43,7 +43,7 @@ encode: music
 prores: music
 	$(PYTHON) pipeline/encode.py prores
 
-gallery: music
+gallery: prepare music
 	$(PYTHON) pipeline/gallery.py
 	$(PYTHON) pipeline/diagram.py
 

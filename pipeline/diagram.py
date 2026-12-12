@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Print a timing chart. Each horizontal pixel is one frame or 1,600 sample pairs."""
 
+import subprocess as sp
 from pathlib import Path
 
 import numpy as np
+from boards import board as sketch
 from gallery import frame
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy.io.wavfile import read
@@ -96,5 +98,28 @@ def plot():
     print(out)
 
 
+def development():
+    """Recreate the relevant animatic and shutter tests from code."""
+    negative = Path("build/negative")
+    # Every pair samples an identical frame of the guide and final picture.
+    proof = Image.new("RGB", (1920, 550), BG)
+    for col, number in enumerate((162, 450, 1215, 1558)):
+        for row, picture in enumerate((sketch(number), frame(negative, number))):
+            proof.paste(
+                picture.resize((476, 268), Image.Resampling.LANCZOS), (2 + 480 * col, 4 + row * 274)
+            )
+    proof.save("docs/boards.jpg", quality=94, subsampling=0, optimize=True)
+    # Recreate the first shutter from the original test settings. Only the
+    # final 26-sample frame is needed in the release negative.
+    raw = sp.check_output(["build/film", "1920", "1267", "1268", "1", "4", "0.46"])
+    before = Image.frombytes("RGB", (1920, 1080), raw)
+    after = frame(negative, 1267)
+    detail = Image.new("RGB", (1336, 375), BG)
+    for side, pic in enumerate((before, after)):
+        detail.paste(pic.crop((400, 182, 1066, 557)), (670 * side, 0))
+    detail.save("docs/shutter.png", optimize=True)
+
+
 if __name__ == "__main__":
     plot()
+    development()
