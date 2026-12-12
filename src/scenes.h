@@ -3,8 +3,9 @@
 #include "helium.h"
 #include "eclipse.h"
 void Stage::energy(){if(t<772.f/24)helium::build(*this);else if(t<44)wing::foil(*this);else engraved::setup(*this);}
-void Stage::thermal(){}
+#include "rotor.h"
+void Stage::thermal(){if(t<60)furnace::trace(*this);else if(t<70)rotor::build(*this);}
 void Stage::assembly(){}
 void Stage::network(){}
 void Stage::forest(){}
-inline void sceneEffects(Plate&p,const Stage&s){if(s.t>=25 && s.t<772.f/24)helium::emulsion(p,s);else if(s.t>=40.5f&&s.t<52)engraved::annotate(p,s);}
+inline void sceneEffects(Plate&p,const Stage&s){if(s.t>=25 && s.t<772.f/24)helium::emulsion(p,s);else if(s.t>=40.5f&&s.t<52)engraved::annotate(p,s);else if(s.t>=52&&s.t<60)furnace::display(p,s); if(s.t>57.45f&&s.t<70)rotor::whirl(p,s);}
