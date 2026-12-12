@@ -76,6 +76,7 @@ After a change affecting every shot, run `python3 pipeline/render.py --force`. A
 | `make archive` | Higher-rate H.264 MP4 at CRF 12 with both mixes |
 | `make gallery` | Full-frame stills and a 13-second moving extract |
 | `make scorecard` | Colour strip of the final negative and amplitude envelopes of the eleven session tracks |
+| `make listen` | Local [listening room](listen.md) with four mixes, chapters, captions and a moving storyboard |
 | `make review` | Time-coded contact sheets and per-frame change measurements from the H.264 movie |
 | `make verify` | Full picture and audio decode of every delivered MP4 and MOV in `exports/` |
 

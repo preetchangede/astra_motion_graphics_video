@@ -42,6 +42,7 @@ The orbital computer is fictional. The [sizing model](pipeline/mission.py) suppl
 | --- | --- |
 | [src](src) | Scene geometry, materials, camera paths, motion, optics, light and lettering |
 | [pipeline](pipeline) | Physical estimates, field generation, exposure settings, screening and delivery |
+| [player](player) | [Listening room](docs/listen.md) with four switchable mixes and moving boards |
 | [sound](sound) | [Script](sound/lines.txt), score, sound design, voice recording and mastering |
 | [art](art) | Selected instrument notes, 33 narration takes, fonts and their licences |
 | [docs](docs) | Stills, moving extract, storyboard, calculations and instructions |
