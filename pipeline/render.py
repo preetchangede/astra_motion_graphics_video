@@ -1,31 +1,33 @@
 #!/usr/bin/env python3
 """Render a range from the 30 Hz timeline. Each frame is an atomic, uncompressed cache entry."""
-from pathlib import Path
+
 import argparse
 import os
 import subprocess
 import time
+from pathlib import Path
 
 # [in, out), number of spatial/temporal exposures, shutter in frame units
 RECIPE = [
-    (0, 80, 4, .47),
-    (80, 172, 6, .46),
-    (172, 206, 7, .48),
-    (206, 288, 5, .40),
-    (288, 405, 4, .37),
-    (405, 540, 5, .42),
-    (540, 645, 5, .39),
-    (645, 720, 5, .46),
-    (720, 825, 4, .41),
-    (825, 915, 5, .42),
-    (915, 1065, 4, .40),
-    (1065, 1110, 7, .50),
-    (1110, 1170, 5, .40),
-    (1170, 1260, 4, .47),
-    (1260, 1475, 4, .46),
-    (1475, 1590, 6, .46),
+    (0, 80, 4, 0.47),
+    (80, 172, 6, 0.46),
+    (172, 206, 7, 0.48),
+    (206, 288, 5, 0.40),
+    (288, 405, 4, 0.37),
+    (405, 540, 5, 0.42),
+    (540, 645, 5, 0.39),
+    (645, 720, 5, 0.46),
+    (720, 825, 4, 0.41),
+    (825, 915, 5, 0.42),
+    (915, 1065, 4, 0.40),
+    (1065, 1110, 7, 0.50),
+    (1110, 1170, 5, 0.40),
+    (1170, 1260, 4, 0.47),
+    (1260, 1475, 4, 0.46),
+    (1475, 1590, 6, 0.46),
     (1590, 1800, 1, 0),
 ]
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
@@ -45,10 +47,13 @@ def main():
     size = a.width * (a.width * 9 // 16) * 3
     os.environ.setdefault("OMP_NUM_THREADS", "4")
     os.environ.setdefault("OMP_WAIT_POLICY", "PASSIVE")
+
     def path(f):
         return root / f"{f:04d}.rgb"
+
     def finished(f):
         return not a.force and path(f).exists() and path(f).stat().st_size == size
+
     start = time.monotonic()
     for first, end, samples, shutter in RECIPE:
         first = max(a.first, first)
@@ -82,7 +87,8 @@ def main():
                 if proc.poll() is None:
                     proc.terminate()
                     proc.wait()
-    print(f"Negative {root} ready in {time.monotonic()-start:.1f}s", flush=True)
+    print(f"Negative {root} ready in {time.monotonic() - start:.1f}s", flush=True)
+
 
 if __name__ == "__main__":
     main()
