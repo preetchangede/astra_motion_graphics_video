@@ -5,7 +5,7 @@ export OMP_NUM_THREADS ?= 4
 export OMP_WAIT_POLICY ?= PASSIVE
 export OPENBLAS_NUM_THREADS = 1
 
-.PHONY: prepare test boards render music encode prores gallery review verify release
+.PHONY: prepare test boards render music stems encode prores gallery review verify release
 prepare: build/film build/training.bin build/type.bin
 
 build/film: src/film.cpp $(wildcard src/*.h)
@@ -35,6 +35,11 @@ build/score.wav: $(wildcard sound/*.py) art/light.csv
 	mkdir -p build
 	$(PYTHON) sound/score.py
 	ffmpeg -v error -y -i build/print.wav -c:a pcm_s24le $@
+
+stems:
+	mkdir -p build
+	$(PYTHON) sound/score.py --stems
+	$(PYTHON) pipeline/session.py
 
 # Encode and review only an existing, complete negative.
 encode: music

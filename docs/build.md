@@ -68,12 +68,13 @@ If you only changed the mix and the existing `build/image-*.mp4` files still con
 ```sh
 make prores
 make gallery
-python3 sound/score.py --stems
+make stems
 ```
 
 - `make prores` makes a ProRes 422 HQ MOV with 24-bit stereo PCM. It is a large editing copy.
 - `make gallery` regenerates the 15 stills, animated WebP loop, storyboard comparison, shutter study and annotated score chart. Both the negative and the score must be available.
-- `--stems` writes eight 48 kHz float WAVs to `build/stem-*.wav`. The seven instrument groups and spatial return are printed before stereo-width control, mastering, dynamics and the final mute. Their raw sum will differ from the print. The complete score is in `build/print.wav`. `make music` exports a 24-bit WAV.
+- `make stems` creates `exports/Cut-Carrier-Stems.zip` with [eight isolated tracks](stems.md) and a CSV of edit markers. Each 24-bit FLAC is decoded and compared with the floating-point source. The maximum permitted difference is one 24-bit quantization step.
+- `python3 sound/score.py --stems` writes eight 48 kHz float WAVs to `build/stem-*.wav`. The seven instrument groups and spatial return are printed before stereo-width control, mastering, dynamics and the final mute. Their raw sum will differ from the print. The complete score is in `build/print.wav`. `make music` exports a 24-bit WAV.
 - Set `MIX_ROOT`, `MIX_HARMONY`, `MIX_VOICE`, `MIX_GLASS`, `MIX_BODY`, `MIX_DETAIL`, `MIX_AIR`, `MIX_SPACE` or `MIX_TRIM` to override a linear mix gain. Use `make -B music` to force the mix to rebuild after changing the environment. Defaults are in [console.py](../sound/console.py). The voice bus contains pitched instruments.
 
 ## Quality control
