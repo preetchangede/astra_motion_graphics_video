@@ -1,0 +1,7 @@
+/build/
+/exports/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+.ruff_cache/
