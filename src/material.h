@@ -1,6 +1,9 @@
 #pragma once
+#include "panels.h"
 #include "hardware.h"
 void Stage::material(Mat& m,V p,V uv,V n,V d,V& e,V& N)const {
+    if(m.kind==Cell){siliconCell(*this,m,p,uv,d,n,e,N);return;}
+    if(m.kind==Foil){foilMetal(m,p,uv,n,N);return;}
     if(m.kind==Grille||m.kind==Panel){
         float g=m.kind==Grille?m.a:.044f;
         float y=uv.y/g,x=uv.x/(g*1.14f)+.5f*(int(floorf(y))&1);

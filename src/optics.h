@@ -56,6 +56,7 @@ V Stage::sky(V d) const {
     if(planet.active){
         float occ;
         V ray=planet.view*V{dot(cam.right,d),dot(cam.up,d),-dot(cam.front,d)};
+        if(param[8]!=0)ray=norm(ray-X*(-ray.z*param[8]/planet.focal));
         c=planet.emit(ray,occ)*planet.light;
     }else if(space>0)c=mix(c,V{.00023f,.00037f,.00075f},space);
     return c;
@@ -128,7 +129,10 @@ V Stage::trace(V o, V d, float& depth, int bounce) const {
     }
     brdf = brdf * (1 - .51f * flat);
     V color;
-    if (m.kind == Porcelain || m.kind == Carbon) {
+    if (m.kind == Die) {
+        V key=brdf*(.022f+.44f*grazing);
+        color=m.albedo*(diffuse*.37f+V(.023f))+key*(1.f/(1.f+.41f*key.lum()));
+    }else if (m.kind == Porcelain || m.kind == Carbon) {
         color = m.albedo * diffuse + brdf * (.023f + .46f * grazing);
     } else if (m.kind == Black || m.kind == Board || m.kind == Die || m.kind == Cap || m.kind == Panel) {
         color = m.albedo * (diffuse * .55f + brdf * .57f) + brdf * (.069f + .61f * grazing);

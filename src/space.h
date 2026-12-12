@@ -27,7 +27,7 @@ inline void heavens(Plate& p,const Stage& s){
             if(loc.x<0||loc.x>=p.w||loc.y<0||loc.y>=p.h)continue;
             if(p.z.at(loc.x,loc.y)<1e6f) continue;
             if(e.active){
-                V d=e.beam(a.x,a.y);
+                V d=e.beam(a.x-s.param[8],a.y);
                 if(d.z<0 && (d.x*d.x+d.y*d.y)*sq(e.distance)<1.033f) continue;
             }
             float f=.31f+1.43f*pow5(b);

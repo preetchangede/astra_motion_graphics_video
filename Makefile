@@ -6,13 +6,15 @@ export OMP_WAIT_POLICY ?= PASSIVE
 export OPENBLAS_NUM_THREADS = 1
 
 all: build/film atlas build/type.bin build/sun.bin
-build/film: src/film.cpp $(wildcard src/*.h)
+build/film: build/orbit.h src/film.cpp $(wildcard src/*.h)
 	mkdir -p build
-	$(CXX) $(FLAGS) -Ibuild/include $< -o $@ -l:libembree4.so.4
+	$(CXX) $(FLAGS) -Ibuild/include src/film.cpp -o $@ -l:libembree4.so.4
 atlas: build/globe.bin
 build/globe.bin: pipeline/atlas.py $(wildcard art/earth/*)
 	$(PYTHON) $<
 build/type.bin: pipeline/type.py $(wildcard art/type/*.ttf)
 	$(PYTHON) $< > build/fonts.log
 build/sun.bin: pipeline/photosphere.py
+	$(PYTHON) $<
+build/orbit.h: pipeline/mission.py
 	$(PYTHON) $<

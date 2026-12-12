@@ -1,9 +1,10 @@
 #pragma once
 #include "room.h"
 #include "helium.h"
-void Stage::energy(){helium::build(*this);}
+#include "eclipse.h"
+void Stage::energy(){if(t<772.f/24)helium::build(*this);else if(t<44)wing::foil(*this);else engraved::setup(*this);}
 void Stage::thermal(){}
 void Stage::assembly(){}
 void Stage::network(){}
 void Stage::forest(){}
-inline void sceneEffects(Plate&p,const Stage&s){if(s.t>=25 && s.t<32.5f)helium::emulsion(p,s);}
+inline void sceneEffects(Plate&p,const Stage&s){if(s.t>=25 && s.t<772.f/24)helium::emulsion(p,s);else if(s.t>=40.5f&&s.t<52)engraved::annotate(p,s);}
