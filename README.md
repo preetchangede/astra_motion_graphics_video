@@ -8,7 +8,7 @@
 
 **02:36** &nbsp; / &nbsp; **1920 × 1080** &nbsp; / &nbsp; **24 fps** &nbsp; / &nbsp; **48 kHz stereo**
 
-[Storyboards](docs/board.md) &nbsp; · &nbsp; [The engineering](docs/engineering.md) &nbsp; · &nbsp; [Production notes](docs/production.md) &nbsp; · &nbsp; [Build guide](docs/build.md) &nbsp; · &nbsp; [Credits](docs/credits.md)
+[Transcript](docs/transcript.md) &nbsp; · &nbsp; [Storyboards](docs/board.md) &nbsp; · &nbsp; [The engineering](docs/engineering.md) &nbsp; · &nbsp; [Production notes](docs/production.md) &nbsp; · &nbsp; [Build guide](docs/build.md) &nbsp; · &nbsp; [Credits](docs/credits.md)
 
 ## A window
 
