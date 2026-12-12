@@ -47,11 +47,15 @@ def shaft(at,d,n0,n1,amp,pan,blade=7,a=.28,e=.42,shut=False):
 def brush(at,d,base,harm,a,pan=0,reverse=False,tilt=1):
     t=time(d)
     m=env(t,min(.21*d,.047),d*.61)
-    freq=base*(1+tilt*.15*np.sin(t*pi/d)+.032*smooth_ctrl(t,.047))
+    freq=base*(1+tilt*.028*np.sin(t*pi/d)+.006*smooth_ctrl(t,.047))
     ph=phase(freq)
     k=np.sin(ph+(.69+.22*np.sin(27*t))*np.sin(ph*harm)+.24*np.sin(ph*4.7))
     k+=.19*np.sin(ph*2.02)+.13*np.sin(ph*5.02)
-    k*=m*(.76+.24*np.sin(ph*.092))
+    # A contact microphone behind glass. Aperiodic bands carry the attack,
+    # leaving only the lowest mode when the excitation dies away.
+    hiss=filt(noise(len(t)),[max(85,base*.39),min(16573,base*5.17)],'bandpass')
+    hiss=hiss/(rms(hiss)+1e-6)
+    k=(k*.69+hiss*(.279+.28*np.exp(-t*19))+.33*np.sin(ph*.502))*m*(.78+.22*np.sin(ph*.092))
     if reverse:k=k[::-1]
     r.add('current',at,k,a,pan)
 def spring(at,d,f,amp,pan=0):
@@ -181,7 +185,197 @@ def solar():
         latch(t,3112,.092,.021,-.41)
         brush(t,.244,[1479,554,659,987][i],3,.018,.21)
     shaft(46.74,4.69,13.76,15.43,.016,-.46,7,.297,.39)
-    brush(51.376,.612,277.18,5,.044,.11,True)
+    brush(51.376,.612,207.65,4,.031,.11,True)
+def rotor():
+    # Voltage, from individual switching events to a pitched band of noise.
+    for j in range(16):
+        t=52.657+.166*j
+        f=pitch([54,66,61,73,68,57][j%6])
+        latch(t,9.63*f,.062,.023,-.63+.079*j,.427)
+        brush(t,.431,f,3.01,.012,-.78+.086*j)
+    for j in range(184):
+        u=rand.random()
+        t=55.337+3.533*rand.random()**1.63
+        pan=.8*np.sin(u*20)
+        d=.022+.141*rand.random()**2
+        lat=pitch([81,85,88,92,93,97][j%6])
+        u=time(d)
+        phase0=phase(lat*(1+rand.uniform(.005,.512)*np.exp(-u*188)))
+        x=(np.sin(phase0)+.289*np.sin(phase0*2.115))*env(u,.001,.023)*np.exp(-u*18)
+        r.add('current',t,x,.013,pan)
+    for j in range(3):
+        t=time(5.17)
+        hf=pitch([42,47,54][j])
+        mod=filt(noise(len(t)),[hf*.71,hf*2.11],'bandpass')
+        w=np.sin(tau*hf*t+.057*smooth_ctrl(t,.017))*np.tanh(mod*24)
+        r.add('air',53.714,w*env(t,1.72,.76),.043,-.63+j*.65)
+    for j in range(13):
+        t=58.053+(1.83*j/12)**1.066
+        pan=.7*np.sin(tau*j/13)
+        brush(t,.481,115+73*j,3.41,.019,pan,True,j%4-1.5)
+        latch(t+.251,632+445*j,.083,.078,pan,.75)
+    metal(60,324,.171,.036,.79)
+    # The optical velocity of a stroboscopic rotor cannot be its real rpm.
+    # Modulate the eddies from the exact visible phase, motor partials above it.
+    t=time(5.5)
+    dt=t-.19
+    phase0=.217+.37*t+3.72*np.where(dt<0,0,np.where(dt<4.02,dt*dt/8.04,dt-2.01))
+    speed=np.minimum(np.maximum(dt/4.02,0),1.0)
+    for side in (-1,1):
+        blade=13*phase0+side*.46
+        eddy=.66+.23*np.sin(blade)+.18*np.sin(blade*2.0+.43)
+        base=phase(28.7+speed*39.72+smooth_ctrl(t,.253)*.063)
+        drive=np.sin(base)+.37*np.sin(base*2)
+        drive+=.15*np.sin(base*5+.581*np.sin(base))
+        drive+=.18*np.sin(base*13+side*1.071+.802*np.sin(base))+.081*np.cos(26*base)
+        air=zeros(len(t))
+        for l,h,amt in [(53,207,.36),(207,1082,.19),(1282,3902,.059),(3902,11228,.019)]:
+            x=filt(noise(len(t)),[l,h],'bandpass')
+            air+=amt*x/rms(x)
+        w=drive*.46+air*eddy*1.37
+        w*=env(t,.517,.117)*(.37+.76*speed)
+        r.add('air',60,w,.11,.59*side+.13*np.sin(phase0))
+    grit(63.24,2.343,.012,1212,11081,.09,.79,.12)
+def charged_drop(at,pan,hz,a,d=.196,stretch=.31):
+    u=time(d)
+    f=hz*(1+stretch*(1-np.exp(-31*u)))
+    ph=phase(f)
+    x=np.sin(ph)+.237*np.cos(ph*1.866+.13)
+    x*=env(u,.0027,d*.52)*np.exp(-6.17*u/d)
+    r.add('field',at,x,a,pan)
+def exchange():
+    # Liquid column with two turbulent bands and a population of tiny bubbles.
+    shaft(69.76,4.96,19.76,31.11,.021,-.41,5,.627,.48)
+    brush(69.473,.606,246.94,3.34,.019,-.25,True)
+    latch(70.006,2721,.11,.138,-.19)
+    for j in range(5):
+        n=(54,57,61,64,69)[j]
+        t=time(6.7)
+        p=np.sin(.929*t+.11+j*1.26)
+        x=filt(noise(len(t)),[pitch(n)*.85,pitch(n)*1.272],'bandpass')
+        x/=rms(x)
+        y=x*(.49+.43*np.cos(2.1*t+2*j))*env(t,1.011,1.94)
+        r.add('field',69.88,y,.014,.68*p)
+    for j in range(276):
+        u=rand.random()
+        t=69.916+6.734*u
+        theta=-1.72+4.121*u
+        if u>.63:theta+=18*(u-.63)
+        pan=np.sin(theta)*.724+rand.uniform(-.163,.163)
+        n=[50,57,62,66,69,73,76,81][j%8]
+        a=.0157*rand.uniform(.316,1.974)
+        charged_drop(t,pan,pitch(n)*rand.uniform(.971,1.017),a,rand.uniform(.031,.217),rand.uniform(-.11,.61))
+    for j in range(4):
+        f=pitch([47,54,62,73][j])
+        t=time(2.02)
+        phi=phase(f*(1+.036*np.cos(4.67*t)+.007*smooth_ctrl(t,.141)))
+        y=np.sin(phi+.67*np.sin(phi*1.508))*.72+.28*np.sin(phi*2)
+        r.add('current',74.338,tanhsoft(y)*env(t,1.204,.691),.035*np.exp(-.23*j),np.sin(t*5.172+j*.697)*.68)
+    for j in range(27):
+        t=76.231+1.148*(j/26)**.65
+        p=.69-.053*j
+        latch(t,711+51.6*j,.062,.073,p,.673)
+    spring(76.75,2.44,338,.034,-.52)
+    metal(77.763,599,.126,.12,.49)
+    for j in range(6):
+        t=78.094+j*.136
+        latch(t,297+68*j,.096,.106,.641-.165*j,.621)
+    metal(79.293,327,.165,.19,.557)
+    latch(79.647,4471,.067,.064,-.37)
+    latch(79.787,5547,.052,.043,-.231)
+    for j in range(39):
+        t=78.211+j*.111
+        f=pitch([56,63,66,71][j%4])
+        brush(t,.238,f,2.09,.008,.45*np.cos(.479*j))
+    # The photon release is a refracted copy of a single partial.
+    for j in range(196):
+        v=rand.random()
+        t=82.105+v*6.84
+        f=pitch([62,66,69,73,78,81,85,88,92,93,97,100][j%12])
+        d=.119+1.819*rand.random()
+        u=time(d)
+        bend=rand.uniform(-1.33,1.37)
+        p=phase(f*(1+.011*bend*np.cos(u*pi/d)+.0017*smooth_ctrl(u,.125)))
+        x=np.sin(p+np.sin(p*2.34)*.09)+.24*np.sin(p*.5021)
+        x*=env(u,d*rand.uniform(.19,.67),d*.58)
+        gain=.0061*(.47+1.16*np.exp(-((v-.254)*5.4)**2))
+        r.add('current',t,x,gain,.873*np.sin(1.912*(v*6.84+u)+j*.547))
+    latch(83.813,6626,.122,.227,-.357,.777)
+    t=time(1.21)
+    z=1/(1+((t-.577)*6.43)**2)
+    for j in (0,1,2):
+        x=filt(noise(len(t)),[400*2**j,537*2**j],'bandpass')
+        x/=rms(x)
+        r.add('air',83.372,x*env(t,.194,.281)*z,.015,1.54*(t/1.21-.5))
+    brush(87.585,1.521,246.94,2.49,.033,-.19,True)
+def tanhsoft(x):
+    return np.tanh(x*1.27)*.82
+def shell():
+    # Shield and redundant processors. Three slightly different double-stops.
+    metal(89.228,257,.134,.04,.747)
+    for i in range(8):
+        t=90.485+i*.057
+        latch(t,331+i*65,.113,.217,-.71+.203*i,.65)
+    for j in range(4):
+        spring(90.594+.367*j,2.759-.271*j,154+37*j,.036,-.71+.465*j)
+    shaft(90.688,2.345,17.41,32.7,.031,.08,5,.27,.676)
+    shaft(92.648,2.651,25,14,.022,-.52,11,.782,.19)
+    metal(92.718,494,.101,.421,.49)
+    latch(93.226,1712,.067,.175,-.348)
+    for j in range(15):
+        u=(j/14)**.63
+        t=93.582+1.23*u
+        latch(t,633+202*j,.089,.073,.71*(-1)**j*(1-u),.774)
+    metal(94.771,244,.194,-.315,.823)
+    metal(95.137,436,.167,.214,.712)
+    metal(95.392,316,.21,.172,.93)
+    latch(95.497,2661,.072,.054,-.441)
+    for j in range(3):
+        t=96.699+.177*j
+        p=-.351+.351*j
+        spring(t-.902,.901,211+41*j,.053,p)
+        shaft(t-.855,.909,28.61,20.6,.021,p,7+j,.077,.161)
+        latch(t-.049,724+116*j,.126,.069,-p)
+        grit(t-.143,.232,.021,80,1062,p,.136,.079,bus="objects")
+        latch(t+.008,171+43*j,.217,.195,p,.51)
+        metal(t,792+94*j,.231,p,.784)
+        latch(t+.081,3136+j*771,.117,.041,p)
+    # Charge track. A tiny series of impacts at half speed then one full-band spike.
+    brush(97.442,1.211,123.47,3.057,.051,.13,True)
+    brush(98.479,.487,739.98,2.047,.035,-.139)
+    for j in range(78):
+        t=98.591+1.076*(j/77)**1.65
+        latch(t,1121+rand.random()*5917,.050,.024,.683*np.cos(j*.13),.45)
+    u=time(3.578)
+    f=phase(1318.51*(1+.047*np.cos(u*1.31)))
+    x=np.sin(f+.48*np.sin(f*.4131))+.31*np.sin(f*2)
+    x*=env(u,.39,.173)*(.18+.76*(u/3.578)**1.74)*(.71+.26*np.cos(48*u))
+    r.add('current',98.813,x,.0234,-.647+.722*u/3.578)
+    for j in range(21):
+        t=100.407+1.754*(j/20)**.731
+        latch(t,5811-122*j,.033,.007,-.431+.0178*j,.341)
+    t=time(.281)
+    x=noise(len(t))*np.exp(-47*t)*env(t,.001,.08)
+    x+=filt(noise(len(t)),[307,1321],'bandpass')*np.exp(-23*t)*2.144*env(t,.0009,.07)
+    r.add('objects',102.1875,normalize(x),.281,-.06)
+    latch(102.191,2138,.241,.231,.117,.811)
+    grit(102.18,.453,.017,184,2356,-.192,.017,.409)
+    for n,f in enumerate((312,1192,6843,9413)):
+        latch(102.207+.007*n,f,.101,.157+n*.014,.236*(-1)**n,.491)
+    brush(102.217,.157,329.62,3.201,.031,.516)
+    for j in range(59):
+        u=rand.random()**2
+        t=102.211+u*.391
+        latch(t,571+6148*rand.random(),.058*(1-u),.031,rand.uniform(-.81,.81),.684)
+    latch(102.862,4491,.115,.067,-.491,.413)
+    latch(103.138,4819,.111,.072,.48,.431)
+    grit(103.074,.329,.009,2409,7836,-.41,.279,.026)
+    latch(103.391,2922,.143,.154,.09,.661)
+    for j in range(14):
+        u=(j/13)**.41
+        latch(103.509+.456*u,2479+292*j,.052,.021,.639*np.cos(j*2.4),.41)
+    grit(103.58,.72,.023,83,414,0,.415,.293)
+
 def mixer():
     for bus in ('objects','current','air','field'):
         r.lines[bus]=filt(r.lines[bus],30,'highpass')
@@ -189,4 +383,4 @@ def mixer():
     reverb=room(o*.72+a*.42+w*.16+f*.095,2.32,.019,6730,415)
     r.lines['fx']=1.167*o+a+w+f+.264*reverb
 if __name__=='__main__':
-    contact();sunlight();solar();mixer();r.save()
+    contact();sunlight();solar();rotor();exchange();shell();mixer();r.save()

@@ -65,6 +65,11 @@ def layback():
         s=load('fx')
     else:s=np.zeros_like(m)
     u=np.arange(N,dtype='f')/SR
+    # Cut air as the last visible flecks leave the thirteen-bladed rotor.
+    # The return opens into a dry, isolated speech line in vacuum.
+    a=np.clip((65.125-u)*111,0,1)+np.clip((u-69.40)*6.1,0,1)
+    m*=a[:,None]
+    s*=a[:,None]
     a=follower(y,.23,.154)
     duck=np.clip((a-.009)/.21,0,1)[:,None]
     print('Voice, music, sound    ',rms(y),rms(m),rms(s),flush=True)
