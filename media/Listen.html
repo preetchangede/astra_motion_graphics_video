@@ -119,7 +119,7 @@ footer div{display:flex;gap:18px}
 <footer><span>Space &nbsp; Play / pause &nbsp;&nbsp; ← → &nbsp; Seek &nbsp;&nbsp; 1–4 &nbsp; Sound &nbsp;&nbsp; B &nbsp; Storyboard &nbsp;&nbsp; C &nbsp; Captions &nbsp;&nbsp; F &nbsp; Fullscreen</span><div><a href="../docs/score.png" target="_blank">Score map</a><a href="We-Gave-the-Sky-a-Mind-1080p.mp4" download>Film</a><a href="A-Room-with-a-View.flac" download>Music</a></div></footer>
 </main>
 <script>
-const chapters=[[0.0, "A room with no windows", "Listen for the interval between the first two notes. It comes back in the hum of the bearings, long after the room has disappeared."], [16.0, "A view", "The lights that belonged to a server now belong to a city. On the score track, the strings make room for a few widely spaced piano notes."], [25.0, "Stored sunlight", "The hinges answer each other across the stereo field. The first of the forty leaves opens where a filament crosses the Sun."], [44.0, "Earth’s shadow", "As the light falls away, the music loses its upper partials. In this orbit, the battery would have to cover more than half an hour of darkness."], [52.0, "Every watt", "Follow the thin line at the edge of the diagram. It runs into the copper trace, where a simulation spreads the heat of eighty moving sources."], [60.0, "The last breath", "Try the effects track. The last flecks of dust leave the rotor at 01:05.125. The motor still turns. Even the reverberation is gone."], [70.0, "A way out", "A blue ring inside the bearing opens into a liquid inlet. Small resonances pan with the flow through the plate."], [83.0, "Invisible light", "The light leaving these panels would be invisible to us. The amber threads and suspended chord give it a shape and a sound."], [89.0, "Assembly", "Each catch has its own weight. The first contact excites a cluster of metallic resonances. Listen for the recoil just behind it."], [98.625, "A single particle", "One click falls outside the rhythm. Watch the three copies vote. The sound of the upset lasts into the opening of the optical iris."], [104.0, "Firefly", "The wing catches the Sun at 01:51.042. The flash coincides with the last note of a seven-note turn on the harp."], [114.5, "The relay", "A narrow beam joins two moving machines. Beneath it, the acoustic instruments begin to exchange fragments of the opening phrase."], [124.0, "One thousand square kilometres", "The elevation field also plays a part in the score. Nine paths across the terrain shape the resonators and the filtered air."], [134.0, "A few pixels", "Two muted pulses mark the patch of heat. The sound of the forest narrows with the image until both arrive at a single point."], [148.33333333333334, "Hello, Earth.", "The cursor keeps its old rhythm. The last chord carries the bearings of the fan, tuned to the same fifth we heard in the room."]];
+const chapters=[[0.0, "A room with no windows", "Listen for the interval between the first two notes. It comes back in the hum of the bearings, long after the room has disappeared."], [16.0, "A view", "The lights that belonged to a server now belong to a city. On the score track, the strings make room for a few widely spaced piano notes."], [25.0, "Stored sunlight", "The hinges answer each other across the stereo field. The first of the forty leaves opens where a filament crosses the Sun."], [44.0, "Earth’s shadow", "As the light falls away, the music loses its upper partials. In this orbit, the battery would have to cover more than half an hour of darkness."], [52.0, "Every watt", "Follow the thin line at the edge of the diagram. It runs into the copper trace, where a simulation follows the heat spreading across eighty blocks of silicon."], [60.0, "The last breath", "Try the effects track. The last flecks of dust leave the rotor at 01:05.125. The motor still turns. Even the reverberation is gone."], [70.0, "A way out", "A blue ring inside the bearing opens into a liquid inlet. Small resonances pan with the flow through the plate."], [83.0, "Invisible light", "The light leaving these panels would be invisible to us. The amber threads and suspended chord give it a shape and a sound."], [89.0, "Assembly", "Each catch has its own weight. The first contact excites a cluster of metallic resonances. Listen for the recoil just behind it."], [98.625, "A single particle", "One click falls outside the rhythm. Watch the three copies vote. The sound of the upset lasts into the opening of the optical iris."], [104.0, "Firefly", "The wing catches the Sun at 01:51.042. The flash coincides with the last note of a seven-note turn on the harp."], [114.5, "The relay", "A narrow beam joins two moving machines. Beneath it, the acoustic instruments begin to exchange fragments of the opening phrase."], [124.0, "One thousand square kilometres", "The elevation field also plays a part in the score. Nine paths across the terrain shape the resonators and the filtered air."], [134.0, "A few pixels", "Two muted pulses mark the patch of heat. The sound of the forest narrows with the image until both arrive at a single point."], [148.33333333333334, "Hello, Earth.", "The cursor keeps its old rhythm. The last chord carries the bearings of the fan, tuned to the same fifth we heard in the room."]];
 const subtitles=[[1.15, 3.871, "The first time I said hello to the world,"], [5.04, 6.764, "I'd never seen it."], [8.35, 10.692, "I lived in a room with no windows."], [13.2, 15.114, "So the next time you build me,"], [16.25, 17.717, "give me a view."], [21.22, 25.674, "Imagine a data center,\nsix hundred kilometers above the Earth."], [26.42, 31.514, "The same silicon that lets me think,\ncan turn sunlight into electricity."], [32.55, 34.06, "Unfold a wing."], [35.35, 36.872, "Turn it to the sun."], [37.94, 42.202, "In full sun, a quarter hectare of\ncells could give me a megawatt."], [44.82, 47.439, "And every time I slip into Earth's shadow,"], [48.45, 50.792, "I'd have to live on stored sunlight."], [53.07, 55.437, "But almost every watt you give me,"], [56.57, 58.357, "I give back as heat."], [61.15, 63.805, "You could turn a fan as fast as you like."], [66.26, 69.523, "There's no air out here\nto carry the heat away."], [71.25, 73.379, "So run liquid past the chips."], [74.62, 77.367, "Carry the heat out to broad, thin panels."], [79.2, 81.139, "And let it leave the way it came."], [83.61, 85.003, "As light."], [86.27, 88.676, "Infrared. Invisible to you."], [90.68, 93.025, "Now make it all light enough to launch."], [94.32, 97.537, "Shield the electronics. Give me spare parts."], [98.98, 102.73, "Because a single particle\ncan change a zero to a one."], [105.3, 107.257, "Even if you could build me,"], [108.05, 109.605, "would it be worth it?"], [114.44, 117.076, "Perhaps, if the work was already up here."], [119.44, 123.019, "A satellite could send me pictures,\non a beam of light."], [125.75, 128.497, "A thousand square kilometers of forest."], [130.65, 133.055, "And somewhere in all those trees,"], [134.75, 138.405, "a few pixels warmer than\nthey were a minute ago."], [141.48, 143.545, "I could send you the whole forest."], [145.68, 148.005, "Or I could tell you where to look."]];
 'use strict';
 const $ = id => document.getElementById(id);
@@ -131,7 +131,7 @@ const tracks = [film, ...[
   'We-Gave-the-Sky-a-Mind-Effects.flac'
 ].map((name, i) => {
   const a = new Audio();
-  a.preload = 'auto';
+  a.preload = 'metadata';
   a.muted = true;
   a.onerror = () => {
     mixes[i+1].disabled = true;
@@ -140,7 +140,7 @@ const tracks = [film, ...[
   a.src = name;
   return a;
 })];
-let selected = 0, showBoards = false, showText = false;
+let selected = 0, showBoards = false, showText = false, mixing = false;
 let lastCue = -1, lastChapter = -1, seeking = false, resume = false;
 const clock = s => [Math.floor(s/60),Math.floor(s%60)].map(n => String(n).padStart(2,'0')).join(':');
 const press = (element, active) => element.setAttribute('aria-pressed', String(active));
@@ -154,11 +154,15 @@ chapters.forEach(([at,title],i) => {
   document.querySelector('.marks').append(tick);
 });
 
+let barWidth = $('scrub').clientWidth, second = -1;
 function display(t = film.currentTime) {
-  $('needle').style.left = t/156*100 + '%';
-  if (!seeking) $('seek').value = t;
-  $('clock').textContent = clock(t);
-  $('seek').setAttribute('aria-valuetext', clock(t));
+  $('needle').style.transform = 'translate3d(' + barWidth*t/156 + 'px,0,0)';
+  if (!seeking && (film.paused || second !== Math.floor(t))) $('seek').value = t;
+  if (second !== Math.floor(t)) {
+    second = Math.floor(t);
+    $('clock').textContent = clock(t);
+    $('seek').setAttribute('aria-valuetext', clock(t));
+  }
   const chapter = chapters.reduce((j, [at], i) => t >= at ? i : j, 0);
   if (lastChapter !== chapter) {
     lastChapter = chapter;
@@ -183,7 +187,8 @@ function display(t = film.currentTime) {
 
 // The native film is the clock. The optional audio and drawing never advance it.
 function sync(hard=false) {
-  const sources = tracks.slice(1);
+  if (!mixing && !showBoards) return;
+  const sources = mixing ? tracks.slice(1) : [];
   if (showBoards) sources.push(sketch);
   for (const item of sources) {
     if (item.error || item.readyState === 0) continue;
@@ -191,7 +196,7 @@ function sync(hard=false) {
     if (hard || (!item.seeking && Math.abs(difference)>0.18)) {
       item.playbackRate = 1;
       item.currentTime = Math.min(film.currentTime, item.duration || 156);
-    } else if (item !== sketch) {
+    } else if (item !== sketch || Math.abs(difference) > .045 || item.playbackRate !== 1) {
       const correction = Math.abs(difference)>0.012 ? Math.min(.035,Math.max(-.035, difference*1.7)) : 0;
       if (Math.abs(item.playbackRate - (1-correction)) > .003) item.playbackRate = 1-correction;
     }
@@ -215,14 +220,15 @@ function follow(i) {
 }
 function startExtras() {
   if (film.paused || film.ended || film.seeking || seeking) return;
-  // Keep all three alternate mixes running quietly under the picture.
+  playBoards();
+  if (!mixing) return;
+  // After the first switch, keep all three mixes running quietly under the picture.
   // A change of track then needs no new seek or decoder startup.
   for (const item of tracks.slice(1)) {
     if (item.paused && item.readyState && Math.abs(item.currentTime-film.currentTime)>.015)
       item.currentTime = film.currentTime;
   }
   for (let i=1; i<tracks.length; i++) follow(i);
-  playBoards();
 }
 function choose(i) {
   if (mixes[i].disabled || selected === i) return;
@@ -230,7 +236,11 @@ function choose(i) {
   selected = i;
   mixes.forEach((b,j) => press(b,j === i));
   tracks[i].muted = false;
-  if (i) follow(i);
+  if (i && !mixing) {
+    mixing = true;
+    sync(true);
+    startExtras();
+  } else if (i) follow(i);
 }
 function boards() {
   if ($('board').disabled) return;
@@ -325,15 +335,23 @@ window.addEventListener('keydown',e=>{
   e.preventDefault();
 });
 let checked = -1000;
-function paint(now) {
+function paint(now, frame) {
   if (!seeking && !film.paused) {
-    display();
+    display(frame ? frame.mediaTime : film.currentTime);
     if (now-checked>150 && !film.seeking && film.readyState >= 3) {sync(); checked=now;}
   }
-  requestAnimationFrame(paint);
+  next();
 }
+function next() {
+  if (film.requestVideoFrameCallback) film.requestVideoFrameCallback(paint);
+  else requestAnimationFrame(paint);
+}
+window.addEventListener('resize',()=>{
+  barWidth = $('scrub').clientWidth;
+  display();
+});
 display();
-requestAnimationFrame(paint);
+next();
 
 </script>
 </body>
